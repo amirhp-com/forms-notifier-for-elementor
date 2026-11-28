@@ -2,6 +2,8 @@
 
 Send Elementor form submissions to Telegram, Bale, SMS, WhatsApp, email, webhooks and automation tools, with templates, logs and retries.
 
+**Website and documentation:** https://amirhp-com.github.io/forms-notifier-for-elementor/
+
 Free WordPress plugin by [Amirhossein Hosseinpour](https://amirhp.com/). Licence: GPLv2 or later. Not affiliated with or endorsed by Elementor or any service it connects to.
 
 ## What it does

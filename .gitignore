@@ -9,3 +9,4 @@ vendor/
 !/dist/.gitkeep
 .env
 /tools/
+/site/_site/
