@@ -183,7 +183,7 @@ function topbar( current ) {
 <header class="top">
 	<div class="top-in">
 		${ current === 'docs' ? `<button class="icon-btn menu-btn" type="button" aria-label="Open the list of guides" aria-expanded="false" aria-controls="side">${ ICON.menu }</button>` : '' }
-		<a class="brand" href="${ BASE }"><img src="${ BASE }assets/img/icon.svg" alt="" width="28" height="28"><span>Forms Notifier</span></a>
+		<a class="brand" href="${ BASE }"><img src="${ BASE }assets/img/icon.svg" alt="" width="28" height="28"><span>BlackSwan Forms Notifier</span></a>
 		<nav class="top-nav" aria-label="Site">
 			<a href="${ BASE }docs/"${ current === 'docs' ? ' aria-current="true"' : '' }>Docs</a>
 			<a href="${ BASE }docs/developer-guide/">Developers</a>
