@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+- New name, folder and text domain: BlackSwan Forms Notifier for Elementor. Deactivate 1.0.0 before activating it; settings and submissions are kept.
+- Copies of uploaded files are encrypted on the disk (libsodium). The storage folder is always `uploads/fnfe-files`: the constant `FNFE_FILES_DIR` and the filter `fnfe_files_dir` are removed. Copies made by 1.0.0 in that folder can still be opened.
+- Archives with code in them, and archives that cannot be checked, are not copied.
+- New capability `fnfe_edit_submissions` for changing the status, resending, retrying and cancelling; the view capabilities only read.
+- Notices of WordPress and other plugins stay visible, and activation no longer redirects.
+- `wp fnfe export` prints to the standard output instead of writing a file.
+- WordPress loads the translations itself. On 6.5 to 6.7 that means the language packs only.
+
 ## 1.0.0
 
 First release.

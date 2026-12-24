@@ -53,7 +53,7 @@
 		$( 'aside.toc' ).innerHTML = d.toc;
 		root.lang = d.lang;
 		root.dir = d.dir;
-		document.title = d.title + ' · Forms Notifier for Elementor';
+		document.title = d.title + ' · BlackSwan Forms Notifier for Elementor';
 		$$( '.side a' ).forEach( ( a ) => {
 			if ( routeOf( new URL( a.href ) ) === route ) a.setAttribute( 'aria-current', 'page' );
 			else a.removeAttribute( 'aria-current' );

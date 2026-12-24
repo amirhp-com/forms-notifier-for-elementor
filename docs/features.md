@@ -38,5 +38,5 @@ The full list behind the short one in `readme.txt`.
 ## Site and developers
 
 - WPML and Polylang, `wpml-config.xml` for the editor action. A full Persian translation with the Dastkhat font for the Persian admin screens.
-- Privacy tools of WordPress (export and erase), retention settings, encrypted tokens, tokens as constants in `wp-config.php`, a movable folder for stored files (`FNFE_FILES_DIR`).
+- Privacy tools of WordPress (export and erase), retention settings, encrypted tokens, tokens as constants in `wp-config.php`, encrypted copies of uploaded files.
 - Site Health checks, import and export of settings as JSON, WP-CLI, REST API, and hooks for channels, gateways, tags, conditions and form sources. See the [developer guide](developer-guide.md).

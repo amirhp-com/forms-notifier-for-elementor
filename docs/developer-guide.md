@@ -1,6 +1,6 @@
 # Developer guide
 
-Forms Notifier for Elementor, version 1.0.0. Author: [Amirhossein Hosseinpour](https://amirhp.com/).
+BlackSwan Forms Notifier for Elementor, version 1.0.1. Author: [Amirhossein Hosseinpour](https://amirhp.com/).
 
 - [How it works](#how-it-works)
 - [PHP functions](#php-functions)
@@ -520,7 +520,7 @@ add_filter( 'fnfe_channel_schema', function ( $sections, $channel ) {
 
 #### `fnfe_capability`
 
-`string $wp_cap, string $fnfe_cap`. WordPress capability behind a plugin capability; the default is `manage_options` for all four: `fnfe_manage` (settings, channels, bots, tools, deleting), `fnfe_manage_forms` (settings of forms), `fnfe_view_submissions` (submissions and files), `fnfe_view_logs` (message log, retry, queue).
+`string $wp_cap, string $fnfe_cap`. WordPress capability behind a plugin capability; the default is `manage_options` for all five: `fnfe_manage` (settings, channels, bots, tools, deleting), `fnfe_manage_forms` (settings of forms), `fnfe_view_submissions` (submissions and files), `fnfe_edit_submissions` (status of submissions, resend, retry, cancel, run the queue), `fnfe_view_logs` (read the message log).
 
 ```php
 add_filter( 'fnfe_capability', function ( $wp_cap, $fnfe_cap ) {
@@ -836,19 +836,9 @@ add_filter( 'fnfe_attachments', function ( $result, $message, $submission ) {
 }, 10, 3 );
 ```
 
-#### `fnfe_files_dir`
-
-`string $dir`. Absolute folder of stored files, without trailing slash. The default is `fnfe-files` in the uploads folder; the constant `FNFE_FILES_DIR` replaces the default and this filter wins over both. Stream wrappers (`scheme://`) are refused. Files stored before a change stay where they are: they are still served, cleaned up and deleted, because the default folder stays an allowed one. They are not moved. The filter is not applied during uninstall (the plugin is not loaded then), so a folder chosen with the filter is not emptied by "Delete all data": use the constant for that.
-
-```php
-add_filter( 'fnfe_files_dir', function ( $dir ) {
-	return '/srv/private/fnfe-files/site-' . get_current_blog_id();
-} );
-```
-
 #### `fnfe_allowed_file_roots`
 
-`string[] $folders`. Folders files may be read from. The default is the upload folder of Elementor forms, the storage folder (`fnfe_files_dir`), the default folder `fnfe-files` and the uploads folder.
+`string[] $folders`. Folders files may be read from. The default is the upload folder of Elementor forms, the storage folder `fnfe-files` and the uploads folder.
 
 ```php
 add_filter( 'fnfe_allowed_file_roots', function ( $folders ) {
@@ -1450,7 +1440,7 @@ The schema decides what can be saved: unknown keys are rejected. Values of type 
 
 ## REST API
 
-Namespace `fnfe/v1`. Panel routes use the WordPress cookie and the header `X-WP-Nonce` (or an application password). Capabilities: **M** `fnfe_manage`, **F** `fnfe_manage_forms`, **S** `fnfe_view_submissions`, **L** `fnfe_view_logs`; by default all four belong to `manage_options`.
+Namespace `fnfe/v1`. Panel routes use the WordPress cookie and the header `X-WP-Nonce` (or an application password). Capabilities: **M** `fnfe_manage`, **F** `fnfe_manage_forms`, **S** `fnfe_view_submissions`, **E** `fnfe_edit_submissions`, **L** `fnfe_view_logs`; by default all five belong to `manage_options`.
 
 Lists answer `{ items, total, page, per_page }` (`per_page` at most 100). Errors: `{ code: "fnfe_...", message, data: { status, fields } }`. An ActionResult is `{ ok, message, level, rows, columns, data, html }`.
 
@@ -1477,10 +1467,10 @@ Lists answer `{ items, total, page, per_page }` (`per_page` at most 100). Errors
 | `POST /forms/{id}/test` | F | `channels`, `lang` | Sends a sample submission |
 | `GET /submissions` | S | `form_id`, `status`, `search`, `from`, `to`, `order`, `page`, `per_page` | Submissions and `counts` per status. Without a status, spam and trash are left out |
 | `GET /submissions/{id}` | S | | Submission and its messages |
-| `PATCH /submissions/{id}` | S | `status` | `{ ok, submission }` |
+| `PATCH /submissions/{id}` | E | `status` | `{ ok, submission }` |
 | `DELETE /submissions/{id}` | M | | `{ ok }` |
-| `POST /submissions/{id}/resend` | L | `channels` | `{ ok, queued }` |
-| `POST /submissions/bulk` | S (delete: M) | `action` (read, done, spam, trash, delete), `ids` | `{ ok, affected }` |
+| `POST /submissions/{id}/resend` | E | `channels` | `{ ok, queued }` |
+| `POST /submissions/bulk` | E (delete: M) | `action` (read, done, spam, trash, delete), `ids` | `{ ok, affected }` |
 | `GET /submissions/export` | S | filters as above | CSV |
 | `GET /submissions/import` | M | `form_id` | What Elementor holds and how much was imported |
 | `POST /submissions/import` | M | `form_id`, `cursor` | One batch; repeat with the returned `cursor` until `done` |
@@ -1490,10 +1480,10 @@ Lists answer `{ items, total, page, per_page }` (`per_page` at most 100). Errors
 | `POST /strings/sync` | M | | Registers all texts with WPML or Polylang: `{ ok, provider, registered }` |
 | `GET /messages` | L | `status`, `channel`, `purpose`, `form_id`, `submission_id`, `search`, `from`, `to`, `order`, `page`, `per_page` | Message log |
 | `GET /messages/{id}` | L | | One message with body and answer |
-| `POST /messages/{id}/retry` | L | | Sends it now |
-| `POST /messages/bulk` | L | `action` (retry, cancel, delete), `ids` | `{ ok, affected }` |
+| `POST /messages/{id}/retry` | E | | Sends it now |
+| `POST /messages/bulk` | E | `action` (retry, cancel, delete), `ids` | `{ ok, affected }` |
 | `GET /messages/export` | L | filters as above | CSV |
-| `POST /queue/run` | L | | `{ processed, sent, failed, remaining }` |
+| `POST /queue/run` | E | | `{ processed, sent, failed, remaining }` |
 | `GET /stats` | any | `range` (today, 7d, 30d, all) | Numbers, health, queue |
 | `POST /alerts/test` | M | `values`, `secrets` | ActionResult |
 | `POST /digest/send` | M | `values`, `secrets` | ActionResult |
@@ -1524,7 +1514,7 @@ Lists answer `{ items, total, page, per_page }` (`per_page` at most 100). Errors
 | `GET /app/messages` | app token | `status`, `page` | Messages |
 | `POST /app/messages/{id}/retry` | app token, act | | `{ ok, message }` |
 
-`any` means any of the four capabilities. The app token travels in the header `X-FNFE-Token`. `values` and `secrets` on action routes are unsaved panel values that apply to this request only.
+`any` means any of the five capabilities. The app token travels in the header `X-FNFE-Token`. `values` and `secrets` on action routes are unsaved panel values that apply to this request only.
 
 ```bash
 curl -u 'admin:APPLICATION PASSWORD' 'https://example.com/wp-json/fnfe/v1/submissions?status=new&per_page=5'
@@ -1613,7 +1603,7 @@ A new field type needs a sanitiser the server knows: give the field a `sanitize`
 | `wp fnfe bot info <platform>`, `bot webhook set <platform>`, `bot webhook delete <platform>`, `bot poll <platform>` | Bots |
 | `wp fnfe digest [--send]` | Show or send the digest |
 | `wp fnfe strings sync` | Register texts with WPML or Polylang |
-| `wp fnfe export [--file=]`, `wp fnfe import <file> [--mode=merge]` (or `replace`) | Move settings; secrets are never exported |
+| `wp fnfe export > file.json`, `wp fnfe import <file> [--mode=merge]` (or `replace`) | Move settings; secrets are never exported |
 | `wp fnfe cleanup` | Apply the retention settings now |
 
 ```bash
@@ -1647,7 +1637,6 @@ Set by you, in `wp-config.php`:
 
 | Constant | |
 |---|---|
-| `FNFE_FILES_DIR` | Absolute folder for stored files, best outside the public folder: `define( 'FNFE_FILES_DIR', '/home/site/private/fnfe-files' );`. Every site of a network but the main one gets the subfolder `sites/<id>`. Files stored before are not moved and keep working. Uninstall with "Delete all data" removes only the files the plugin created there (stored copies, `index.php`, `.htaccess`, `probe.txt`) and the empty year and month folders. |
 
 Defined by the plugin: `FNFE_VERSION`, `FNFE_DB_VERSION`, `FNFE_FILE`, `FNFE_DIR`, `FNFE_URL`, `FNFE_BASENAME`, `FNFE_MIN_PHP`, `FNFE_MIN_WP`.
 
@@ -1683,4 +1672,4 @@ Six tables, each with the prefix of WordPress in front. Dates are UTC. JSON is s
 | `fnfe_digest_tick` | cron, hourly | Digest when it is due |
 | `fnfe_cleanup` | cron, daily | Retention |
 
-Stored files are in `fnfe-files` inside the uploads folder, or in the folder of `FNFE_FILES_DIR` / `fnfe_files_dir`, under `<year>/<month>/<32 hex characters>.<ext>`, with `index.php` in every level, an `.htaccess` and `probe.txt` (the Site Health check requests it once a day to learn whether the web server hands out the folder; transient `fnfe_files_exposed`, forgotten when the settings are saved). Nothing is deleted when the plugin is removed unless "Delete all data when the plugin is deleted" is on.
+Stored files are in `fnfe-files` inside the uploads folder, under `<year>/<month>/<32 hex characters>.bin`, with `index.php` in every level and an `.htaccess`. They are encrypted with the secretstream of libsodium; the random key is in the option `fnfe_files_key`. While a channel sends, `$message->attachments` points at clear temporary copies that are removed right after `send()`; `Storage::open()` and `Storage::stream()` read a copy anywhere else. Nothing is deleted when the plugin is removed unless "Delete all data when the plugin is deleted" is on.

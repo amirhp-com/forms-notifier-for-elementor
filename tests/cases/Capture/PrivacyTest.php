@@ -34,8 +34,8 @@ final class PrivacyTest extends TestCase {
 	}
 
 	public function test_registered(): void {
-		$this->assertArrayHasKey( 'forms-notifier-for-elementor', apply_filters( 'wp_privacy_personal_data_exporters', [] ) );
-		$this->assertArrayHasKey( 'forms-notifier-for-elementor', apply_filters( 'wp_privacy_personal_data_erasers', [] ) );
+		$this->assertArrayHasKey( 'blackswan-forms-notifier-for-elementor', apply_filters( 'wp_privacy_personal_data_exporters', [] ) );
+		$this->assertArrayHasKey( 'blackswan-forms-notifier-for-elementor', apply_filters( 'wp_privacy_personal_data_erasers', [] ) );
 	}
 
 	public function test_150_submissions(): void {
@@ -102,7 +102,7 @@ final class PrivacyTest extends TestCase {
 
 	public function test_policy_text(): void {
 		FakeChannel::install();
-		$ip   = __( 'your IP address', 'forms-notifier-for-elementor' );
+		$ip   = __( 'your IP address', 'blackswan-forms-notifier-for-elementor' );
 		$text = Privacy::policy_text();
 		$this->assertContains( $ip, $text );
 		$this->assertNotContains( 'Fake fake', $text );
@@ -115,7 +115,7 @@ final class PrivacyTest extends TestCase {
 
 		// Not stored, but the message log keeps the text.
 		Settings::set_many( [ 'general.store_submissions' => false, 'privacy.retention_messages_days' => 14 ] );
-		$kept = sprintf( _n( 'The text of each message, with the content of the form, is kept in the message log for %1$d day.', 'The text of each message, with the content of the form, is kept in the message log for %1$d days.', 14, 'forms-notifier-for-elementor' ), 14 );
+		$kept = sprintf( _n( 'The text of each message, with the content of the form, is kept in the message log for %1$d day.', 'The text of each message, with the content of the form, is kept in the message log for %1$d days.', 14, 'blackswan-forms-notifier-for-elementor' ), 14 );
 		$this->assertContains( esc_html( $kept ), Privacy::policy_text() );
 		Settings::set( 'privacy.log_bodies', false );
 		$this->assertNotContains( esc_html( $kept ), Privacy::policy_text() );

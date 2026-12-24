@@ -228,7 +228,7 @@ final class CaptureTest extends TestCase {
 		$this->assertSame( 'x, y, z', $s->value( 'multi' ) );
 		$this->assertSame( [ 'a', 'b' ], $s->field( 'boxes' )['values'] );
 		$this->assertSame( [ 'a' ], $s->field( 'onebox' )['values'] );
-		$this->assertSame( __( 'Accepted', 'forms-notifier-for-elementor' ), $s->value( 'ok' ) );
+		$this->assertSame( __( 'Accepted', 'blackswan-forms-notifier-for-elementor' ), $s->value( 'ok' ) );
 		$this->assertSame( 'on', $s->field( 'ok' )['raw'] );
 		$this->assertSame( '42', $s->value( 'number' ) );
 		$this->assertSame( '1404-01-02', $s->value( 'date' ) );
@@ -403,7 +403,8 @@ final class CaptureTest extends TestCase {
 				foreach ( $s->files as $i => $file ) {
 					$this->assertTrue( $file->stored );
 					$this->assertTrue( $file->exists() );
-					$this->assertSame( "file $i", file_get_contents( $file->path ) );
+					$copy = \AmirhpCom\FormsNotifier\Attachments\Storage::open( $file );
+					$this->assertSame( "file $i", file_get_contents( $copy->path ) );
 					$this->assertSame( "doc-$i.pdf", $file->name );
 					$this->assertSame( $type === 'attach' ? '' : $urls[ $i ], $file->url );
 					$this->assertTrue( $file->id > 0 );

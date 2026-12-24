@@ -353,7 +353,7 @@ final class ReportsTest extends TestCase {
 		Settings::overlay( [ 'miniapp.enabled' => true ] );
 		$this->filter( 'home_url', static function ( $url ) { return str_replace( 'https://', 'http://', $url ); }, 99 );
 		$this->filter( 'gettext', static function ( $translation, $text, $domain ) {
-			return $domain === 'forms-notifier-for-elementor' && strpos( get_locale(), 'fa' ) === 0 ? 'FA ' . $text : $translation;
+			return $domain === 'blackswan-forms-notifier-for-elementor' && strpos( get_locale(), 'fa' ) === 0 ? 'FA ' . $text : $translation;
 		}, 10, 3 );
 		$data = Digest::data();
 		$https = array_values( array_filter( $data['health'], static function ( $c ) { return $c['id'] === 'https'; } ) )[0];

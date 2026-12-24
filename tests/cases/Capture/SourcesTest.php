@@ -136,7 +136,7 @@ final class SourcesTest extends TestCase {
 		$this->assertSame( "O'Neil &lt;", $s->value( 'name' ) );
 		$this->assertSame( 'tel', $s->field( 'phone' )['type'] );
 		$this->assertSame( '0912', $s->value( 'phone' ) );
-		$this->assertSame( __( 'Accepted', 'forms-notifier-for-elementor' ), $s->value( 'ok' ) );
+		$this->assertSame( __( 'Accepted', 'blackswan-forms-notifier-for-elementor' ), $s->value( 'ok' ) );
 		$this->assertSame( 'a < b', $s->value( 'msg' ) );
 
 		$failed         = new FakeHandler( [ 'id' => 'abc1234' ] );

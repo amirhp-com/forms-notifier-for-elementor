@@ -14,7 +14,7 @@ const REPO = 'amirhp-com/forms-notifier-for-elementor';
 const GH = `https://github.com/${ REPO }`;
 const BASE = ( process.env.SITE_BASE ?? '/forms-notifier-for-elementor/' ).replace( /\/?$/, '/' );
 const ORIGIN = 'https://amirhp-com.github.io';
-const SLUG = 'forms-notifier-for-elementor';
+const SLUG = 'blackswan-forms-notifier-for-elementor';
 
 const read = ( p ) => readFileSync( join( ROOT, p ), 'utf8' );
 const esc = ( s ) => String( s ).replace( /[&<>"']/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ c ] ) );
@@ -209,7 +209,7 @@ const searchDialog = `<dialog class="search" aria-label="Search the documentatio
 
 const footer = `<footer class="foot">
 	<div class="foot-in">
-		<p><strong>Forms Notifier for Elementor</strong> is free software under the <a href="https://www.gnu.org/licenses/gpl-2.0.html" rel="noopener">GPLv2 or later</a>, by <a href="https://amirhp.com/" rel="noopener">Amirhossein Hosseinpour</a>.</p>
+		<p><strong>BlackSwan Forms Notifier for Elementor</strong> is free software under the <a href="https://www.gnu.org/licenses/gpl-2.0.html" rel="noopener">GPLv2 or later</a>, by <a href="https://amirhp.com/" rel="noopener">Amirhossein Hosseinpour</a>.</p>
 		<p class="muted">Not affiliated with or endorsed by Elementor or any service it connects to. Fonts: Bricolage Grotesque and Dastkhat, both under the SIL Open Font License.</p>
 	</div>
 </footer>`;
@@ -253,7 +253,7 @@ function editLink( d ) {
 function docPage( route ) {
 	const d = docs[ route ];
 	const desc = d.blurb || ( d.sections[ 0 ]?.x || '' ).slice( 0, 155 );
-	return `${ head( { title: `${ d.title } · Forms Notifier for Elementor`, description: desc, path: route, lang: d.lang, dir: d.dir } ) }
+	return `${ head( { title: `${ d.title } · BlackSwan Forms Notifier for Elementor`, description: desc, path: route, lang: d.lang, dir: d.dir } ) }
 <body class="docs">
 ${ topbar( 'docs' ) }
 <div class="docs-grid">
@@ -291,7 +291,7 @@ const STEPS = [
 	[ 'Logged', 'Every attempt is kept with the answer of the service. When a delivery keeps failing, your admin channel is told.' ],
 ];
 
-const home = `${ head( { title: 'Forms Notifier for Elementor: send form submissions to Telegram, SMS, WhatsApp and more', description: 'A free WordPress plugin that sends Elementor form submissions to Telegram, Bale, SMS, WhatsApp, email, webhooks and team chat, with templates, logs and retries.', path: '' } ) }
+const home = `${ head( { title: 'BlackSwan Forms Notifier for Elementor: send form submissions to Telegram, SMS, WhatsApp and more', description: 'A free WordPress plugin that sends Elementor form submissions to Telegram, Bale, SMS, WhatsApp, email, webhooks and team chat, with templates, logs and retries.', path: '' } ) }
 <body class="home">
 ${ topbar( 'home' ) }
 <main id="main" tabindex="-1">
@@ -393,7 +393,7 @@ add_filter( <span class="s">'fnfe_webhook_payload'</span>, <span class="k">funct
 	<section class="band fa-band" lang="fa" dir="rtl" aria-labelledby="fa-h">
 		<div class="wrap fa-in">
 			<h2 id="fa-h">به فارسی</h2>
-			<p>افزونه‌ی «Forms Notifier for Elementor» هر فرمی را که در المنتور ارسال می‌شود به تلگرام، بله، پیامک، واتس‌اپ، ایمیل، وب‌هوک و ابزارهای اتوماسیون می‌فرستد. پیشخوان افزونه کامل به فارسی و راست‌چین است و برای پیام‌ها تاریخ شمسی و اعداد فارسی دارد.</p>
+			<p>افزونه‌ی «BlackSwan Forms Notifier for Elementor» هر فرمی را که در المنتور ارسال می‌شود به تلگرام، بله، پیامک، واتس‌اپ، ایمیل، وب‌هوک و ابزارهای اتوماسیون می‌فرستد. پیشخوان افزونه کامل به فارسی و راست‌چین است و برای پیام‌ها تاریخ شمسی و اعداد فارسی دارد.</p>
 			<p><a class="btn btn-ghost" href="${ BASE }docs/fa/user-guide/">راهنمای فارسی</a> <a class="btn btn-ghost" href="${ BASE }docs/fa/cloudflare-worker/">اتصال از راه ورکر کلادفلر</a></p>
 		</div>
 	</section>
@@ -435,7 +435,7 @@ const bundle = { v: hash, order: ORDER, docs: Object.fromEntries( ORDER.map( ( r
 } ) ) };
 writeFileSync( join( OUT, 'docs.json' ), JSON.stringify( bundle ) );
 
-writeFileSync( join( OUT, '404.html' ), `${ head( { title: 'Page not found · Forms Notifier for Elementor', description: 'Page not found', path: '404.html' } ) }
+writeFileSync( join( OUT, '404.html' ), `${ head( { title: 'Page not found · BlackSwan Forms Notifier for Elementor', description: 'Page not found', path: '404.html' } ) }
 <body class="docs">
 ${ topbar( 'other' ) }
 <main id="main" class="nf"><h1>This page is not here</h1><p>It may have moved. Search the guides or start from the <a href="${ BASE }docs/">documentation overview</a>.</p></main>

@@ -9,8 +9,8 @@ on:
       - 'README.md'
       - 'CHANGELOG.md'
       - '.wordpress-org/**'
-      - 'forms-notifier-for-elementor/readme.txt'
-      - 'forms-notifier-for-elementor/forms-notifier-for-elementor.php'
+      - 'blackswan-forms-notifier-for-elementor/readme.txt'
+      - 'blackswan-forms-notifier-for-elementor/blackswan-forms-notifier-for-elementor.php'
       - '.github/workflows/pages.yml'
   release:
     types: [ published ]

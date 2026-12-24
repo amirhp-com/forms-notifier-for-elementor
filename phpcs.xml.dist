@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<ruleset name="Forms Notifier for Elementor">
+<ruleset name="BlackSwan Forms Notifier for Elementor">
 	<description>Coding standard of the plugin.</description>
 
-	<file>forms-notifier-for-elementor</file>
+	<file>blackswan-forms-notifier-for-elementor</file>
 	<exclude-pattern>*/languages/*</exclude-pattern>
 	<exclude-pattern>*\.js$</exclude-pattern>
 	<exclude-pattern>*\.css$</exclude-pattern>
@@ -35,7 +35,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="forms-notifier-for-elementor"/>
+				<element value="blackswan-forms-notifier-for-elementor"/>
 			</property>
 		</properties>
 	</rule>

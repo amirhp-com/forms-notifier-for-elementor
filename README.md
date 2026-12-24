@@ -1,4 +1,4 @@
-# Forms Notifier for Elementor
+# BlackSwan Forms Notifier for Elementor
 
 Send Elementor form submissions to Telegram, Bale, SMS, WhatsApp, email, webhooks and automation tools, with templates, logs and retries.
 
@@ -21,7 +21,7 @@ WordPress 6.5+, PHP 7.4+, Elementor. HTTPS for bot webhooks and the Mini App.
 
 ## Install
 
-Download the zip of a [release](https://github.com/amirhp-com/forms-notifier-for-elementor/releases) and upload it under Plugins, Add New, or copy the folder `forms-notifier-for-elementor` into `wp-content/plugins`.
+Download the zip of a [release](https://github.com/amirhp-com/forms-notifier-for-elementor/releases) and upload it under Plugins, Add New, or copy the folder `blackswan-forms-notifier-for-elementor` into `wp-content/plugins`.
 
 ## Documentation
 
@@ -48,7 +48,7 @@ php tests/unit.php             # tests without WordPress
 
 ## فارسی
 
-افزونه‌ی «Forms Notifier for Elementor» هر فرمی را که در المنتور ارسال می‌شود به تلگرام، بله، پیامک، واتس‌اپ، ایمیل، وب‌هوک و ابزارهای اتوماسیون می‌فرستد. پیام‌ها در پس‌زمینه ارسال می‌شوند، اگر سرویسی در دسترس نباشد دوباره تلاش می‌شود و پاسخ هر سرویس در گزارش ثبت می‌شود.
+افزونه‌ی «BlackSwan Forms Notifier for Elementor» هر فرمی را که در المنتور ارسال می‌شود به تلگرام، بله، پیامک، واتس‌اپ، ایمیل، وب‌هوک و ابزارهای اتوماسیون می‌فرستد. پیام‌ها در پس‌زمینه ارسال می‌شوند، اگر سرویسی در دسترس نباشد دوباره تلاش می‌شود و پاسخ هر سرویس در گزارش ثبت می‌شود.
 
 - سی‌ویک درگاه پیامک ایرانی و خارجی، با ارسال پترن، درگاه پشتیبان و درگاه جدا برای هر کشور
 - ربات تلگرام و بله با شناسایی خودکار گروه‌ها و تاپیک‌ها، دستورها و دکمه‌های شیشه‌ای

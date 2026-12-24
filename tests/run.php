@@ -24,7 +24,7 @@ if ( ! defined( 'FNFE_VERSION' ) ) {
 	$filter  = (string) current( array_diff( $args, $words ) );
 
 	// Tests come from this tree, the code under test from the active plugin: both must be the same code.
-	$tree = dirname( __DIR__ ) . '/forms-notifier-for-elementor/';
+	$tree = dirname( __DIR__ ) . '/blackswan-forms-notifier-for-elementor/';
 	if ( ! in_array( 'skew', $args, true ) && realpath( $tree ) !== realpath( FNFE_DIR ) ) {
 		$fingerprint = static function ( string $dir ): string {
 			$out = [];

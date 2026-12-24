@@ -36,7 +36,7 @@ final class Runner {
 		// Deprecations, notices and warnings raised by the plugin fail the running test.
 		set_error_handler(
 			static function ( $level, $message, $file, $line ) {
-				if ( ! ( error_reporting() & $level ) || strpos( $file, 'forms-notifier-for-elementor' ) === false ) {
+				if ( ! ( error_reporting() & $level ) || strpos( $file, 'blackswan-forms-notifier-for-elementor' ) === false ) {
 					return false;
 				}
 				throw new \ErrorException( $message, 0, $level, $file, $line );

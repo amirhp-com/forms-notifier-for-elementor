@@ -1,6 +1,6 @@
 <?php
 /**
- * Storage folder: location, probe of the web server, Site Health, uninstall.
+ * Storage folder: location, encryption, archives, sending, Site Health, uninstall.
  *
  * @package FormsNotifier
  */
@@ -9,80 +9,55 @@
 
 namespace AmirhpCom\FormsNotifier\Tests\Capture;
 
+use AmirhpCom\FormsNotifier\Attachments\ArchiveGuard;
 use AmirhpCom\FormsNotifier\Attachments\PathGuard;
 use AmirhpCom\FormsNotifier\Attachments\Storage;
 use AmirhpCom\FormsNotifier\Core\Installer;
 use AmirhpCom\FormsNotifier\Core\Settings;
+use AmirhpCom\FormsNotifier\Delivery\Worker;
 use AmirhpCom\FormsNotifier\Health\SiteHealth;
+use AmirhpCom\FormsNotifier\Model\Attachment;
+use AmirhpCom\FormsNotifier\Model\Message;
+use AmirhpCom\FormsNotifier\Model\Recipient;
+use AmirhpCom\FormsNotifier\Model\SendResult;
 use AmirhpCom\FormsNotifier\Tests\Db;
+use AmirhpCom\FormsNotifier\Tests\FakeChannel;
 use AmirhpCom\FormsNotifier\Tests\Fixtures;
 use AmirhpCom\FormsNotifier\Tests\HttpMock;
 use AmirhpCom\FormsNotifier\Tests\TestCase;
 
 final class StorageTest extends TestCase {
 
-	/** @var string */
-	private $moved = '';
-
 	public function setUp(): void {
 		Db::reset();
-		Db::closed_storage( false );
-		Storage::forget_probe();
-		$this->moved = Db::uploads() . '-moved-' . wp_generate_password( 6, false );
 	}
 
-	public function tearDown(): void {
-		Storage::forget_probe();
-		Db::closed_storage( true );
-		if ( $this->moved !== '' && is_dir( $this->moved ) ) {
-			$this->remove( $this->moved );
+	private function clear( Attachment $file ): ?string {
+		$out  = fopen( 'php://temp', 'w+b' );
+		$done = Storage::stream( $file, $out );
+		rewind( $out );
+		return $done ? (string) stream_get_contents( $out ) : null;
+	}
+
+	private function zip( array $files, string $name = 'a.zip' ): Attachment {
+		$path = Db::uploads() . '/' . uniqid( 'z', true ) . '-' . $name;
+		$zip  = new \ZipArchive();
+		$zip->open( $path, \ZipArchive::CREATE );
+		foreach ( $files as $inner => $content ) {
+			$zip->addFromString( $inner, $content );
 		}
+		$zip->close();
+		$file = Fixtures::file( $name, (string) file_get_contents( $path ) );
+		unlink( $path );
+		return $file;
 	}
 
-	private function remove( string $dir ): void {
-		foreach ( array_diff( (array) scandir( $dir ), [ '.', '..' ] ) as $entry ) {
-			$path = $dir . '/' . $entry;
-			is_dir( $path ) ? $this->remove( $path ) : unlink( $path );
-		}
-		rmdir( $dir );
-	}
-
-	/** Move the folder out of every public folder with the filter. */
-	private function move(): void {
-		$moved = $this->moved;
-		$this->filter( 'fnfe_files_dir', static function () use ( $moved ) {
-			return $moved;
+	public function test_location_cannot_be_changed(): void {
+		$this->filter( 'fnfe_files_dir', static function () {
+			return '/srv/other';
 		} );
-	}
-
-	private function probe_url(): string {
-		return '~^' . preg_quote( Storage::public_url(), '~' ) . '/probe\.txt$~';
-	}
-
-	public function test_default_location(): void {
 		$this->assertSame( wp_normalize_path( Db::uploads() ) . '/fnfe-files', Storage::base() );
 		$this->assertSame( Storage::base() . '/', Storage::dir() );
-		$this->assertSame( [ Storage::base() ], Storage::roots() );
-		$uploads = wp_upload_dir( null, false );
-		$this->assertSame( untrailingslashit( $uploads['baseurl'] ) . '/fnfe-files', Storage::public_url() );
-	}
-
-	public function test_constant_and_filter(): void {
-		// The constant cannot be defined in a test run, so its value goes through resolve() as base() passes it.
-		$this->assertSame( '/srv/private/fnfe-files', Storage::resolve( '/srv/private/fnfe-files/' ) );
-		$this->assertSame( Storage::default_base(), Storage::resolve( null ) );
-		$this->assertSame( Storage::default_base(), Storage::resolve( '' ) );
-		$this->assertSame( Storage::default_base(), Storage::resolve( 42 ) );
-
-		$this->filter( 'fnfe_files_dir', static function ( $dir ) {
-			return $dir === '/srv/private/fnfe-files' ? '/srv/other' : $dir;
-		} );
-		$this->assertSame( '/srv/other', Storage::resolve( '/srv/private/fnfe-files' ), 'the filter wins over the constant' );
-
-		$this->filter( 'fnfe_files_dir', static function () {
-			return 'phar:///tmp/x.phar';
-		}, 20 );
-		$this->assertSame( Storage::default_base(), Storage::base(), 'stream wrappers are refused' );
 	}
 
 	public function test_index_in_every_folder(): void {
@@ -94,120 +69,93 @@ final class StorageTest extends TestCase {
 		$this->assertTrue( is_file( Storage::base() . '/2026/03/index.php' ), 'month folder' );
 	}
 
-	public function test_probe_answers(): void {
-		HttpMock::expect( 'GET', $this->probe_url(), 'fnfe' );
-		$this->assertTrue( Storage::is_exposed() );
-		$this->assertSame( 'fnfe', file_get_contents( Storage::dir() . 'probe.txt' ) );
-		$this->assertSame( 3, HttpMock::last()['args']['timeout'] );
-		$this->assertSame( 0, HttpMock::last()['args']['redirection'] );
-
-		$this->assertTrue( Storage::is_exposed() );
-		$this->assertCount( 1, HttpMock::requests(), 'the answer is cached' );
-
-		$cases = [
-			[ 'denied', 403, false ],
-			[ 'missing', 404, false ],
-			[ 'login', 401, false ],
-			[ '<html>a page</html>', 200, null ],
-			[ 'oops', 500, null ],
-			[ new \WP_Error( 'http_request_failed', 'timed out' ), 200, null ],
-		];
-		foreach ( $cases as $case ) {
-			HttpMock::reset();
-			Storage::forget_probe();
-			HttpMock::expect( 'GET', $this->probe_url(), $case[0], $case[1] );
-			$this->assertSame( $case[2], Storage::is_exposed(), is_string( $case[0] ) ? $case[0] . ' ' . $case[1] : 'error' );
+	public function test_copies_are_encrypted(): void {
+		foreach ( [ '', 'x', 'secret words', random_bytes( 65536 ), random_bytes( 65537 ), str_repeat( 'secret words', 40000 ) ] as $content ) {
+			$copy = Storage::keep( Fixtures::file( 'cv.pdf', $content ) );
+			$this->assertNotNull( $copy );
+			$this->assertSame( strlen( $content ), $copy->size, 'size of the clear file' );
+			$this->assertSame( 'pdf', $copy->ext );
+			$disk = (string) file_get_contents( $copy->path );
+			$this->assertNotContains( 'secret words', $disk );
+			$this->assertSame( 'FNFEBOX1', substr( $disk, 0, 8 ) );
+			$this->assertTrue( $this->clear( $copy ) === $content );
 		}
 	}
 
-	public function test_saving_settings_forgets_the_answer(): void {
-		HttpMock::expect( 'GET', $this->probe_url(), 'fnfe' );
-		Storage::is_exposed();
-		$this->assertNotSame( false, get_transient( Storage::PROBE_CACHE ) );
-		Settings::set_many( [ 'queue.batch' => 7 ] );
-		$this->assertFalse( get_transient( Storage::PROBE_CACHE ) );
+	public function test_changed_or_cut_copies_are_refused(): void {
+		$copy = Storage::keep( Fixtures::file( 'cv.pdf', str_repeat( 'a', 70000 ) ) );
+		$disk = (string) file_get_contents( $copy->path );
+		file_put_contents( $copy->path, substr( $disk, 0, 65600 ) );
+		$this->assertNull( $this->clear( $copy ), 'cut' );
+		$disk[100] = $disk[100] === 'a' ? 'b' : 'a';
+		file_put_contents( $copy->path, $disk );
+		$this->assertNull( $this->clear( $copy ), 'changed' );
+		$this->assertNull( Storage::open( $copy ) );
 	}
 
-	public function test_site_health_is_honest(): void {
+	public function test_copies_of_the_first_version_can_be_read(): void {
+		$copy = Storage::keep( Fixtures::file() );
+		file_put_contents( $copy->path, 'clear text' );
+		$this->assertSame( 'clear text', $this->clear( $copy ) );
+	}
+
+	public function test_only_files_of_the_folder_are_opened(): void {
+		$file         = Fixtures::file();
+		$file->stored = true;
+		$this->assertNull( Storage::open( $file ) );
+		$this->assertNull( $this->clear( $file ) );
+	}
+
+	public function test_channels_get_a_clear_copy_that_is_removed(): void {
+		$copy = Storage::keep( Fixtures::file( 'cv.pdf', 'clear words' ) );
+		$m    = new Message( 'fake', new Recipient( 'fake', 'desk' ) );
+		$m->attachments = [ $copy ];
+		$seen = [];
+		FakeChannel::install();
+		FakeChannel::$results = [ static function ( Message $message ) use ( &$seen ) {
+			$file = $message->attachments[0];
+			$seen = [ $file->path, file_get_contents( $file->path ), PathGuard::is_safe( $file->path ), $file->name ];
+			return SendResult::success( 'fake' );
+		} ];
+		$this->assertTrue( Worker::deliver( $m )->ok );
+		$this->assertSame( 'clear words', $seen[1] );
+		$this->assertTrue( $seen[2], 'allowed while it is open' );
+		$this->assertSame( 'cv.pdf', $seen[3] );
+		$this->assertFalse( file_exists( $seen[0] ), 'removed after sending' );
+		$this->assertSame( $copy->path, $m->attachments[0]->path, 'the message keeps the stored path' );
+		$this->assertTrue( file_exists( $copy->path ) );
+	}
+
+	public function test_archives(): void {
+		$this->assertNotNull( Storage::keep( $this->zip( [ 'photo.jpg' => 'x', 'docs/plan.pdf' => 'x' ] ) ) );
+		$this->assertNotNull( Storage::keep( $this->zip( [ 'word/document.xml' => '<x/>', '_rels/.rels' => '<x/>' ], 'letter.docx' ) ) );
+		foreach ( [ 'shell.php', 'a/b/x.phtml', 'x.php.jpg', 'run.sh', 'inner.zip', 'inner.tar.gz', '.htaccess' ] as $name ) {
+			$this->assertNull( Storage::keep( $this->zip( [ 'photo.jpg' => 'x', $name => 'x' ] ) ), $name );
+			$this->assertNull( Storage::keep( $this->zip( [ $name => 'x' ], 'letter.docx' ) ), 'docx ' . $name );
+		}
+		$this->assertNull( Storage::keep( Fixtures::file( 'broken.zip', 'PK not a zip' ) ) );
+		$this->assertNull( Storage::keep( Fixtures::file( 'a.rar', 'x' ) ) );
+		$this->assertNull( Storage::keep( Fixtures::file( 'a.pdf', "Rar!\x1A\x07\x00" ) ), 'content counts, not the name' );
+		$this->assertNull( Storage::keep( Fixtures::file( 'a.pdf', (string) gzencode( 'x' ) ) ) );
+		$this->assertTrue( ArchiveGuard::is_clean( Fixtures::file()->path, 'pdf' ) );
+	}
+
+	public function test_site_health(): void {
 		Settings::set( 'attachments.keep_copy', true );
-
-		HttpMock::expect( 'GET', $this->probe_url(), 'fnfe' );
-		$check = SiteHealth::check( 'storage' );
-		$this->assertSame( 'warning', $check['status'] );
-		$this->assertContains( 'FNFE_FILES_DIR', $check['message'] );
-		$this->assertSame( 'help', $check['route'] );
-		$tests  = SiteHealth::tests( [ 'direct' => [], 'async' => [] ] );
-		$result = call_user_func( $tests['direct']['fnfe_storage']['test'] );
-		$this->assertSame( 'recommended', $result['status'] );
-		$this->assertContains( 'deny all;', $result['description'] );
-		$this->assertContains( 'Require all denied', $result['description'] );
-		$this->assertContains( 'OpenLiteSpeed', $result['description'] );
-
-		HttpMock::reset();
-		Storage::forget_probe();
-		HttpMock::expect( 'GET', $this->probe_url(), 'Forbidden', 403 );
 		$check = SiteHealth::check( 'storage' );
 		$this->assertSame( 'good', $check['status'] );
-		$this->assertContains( 'closed', $check['message'] );
-
-		HttpMock::reset();
-		Storage::forget_probe();
-		HttpMock::expect( 'GET', $this->probe_url(), new \WP_Error( 'http_request_failed', 'timed out' ) );
-		$check = SiteHealth::check( 'storage' );
-		$this->assertSame( 'good', $check['status'] );
-		$this->assertContains( 'could not be tested', $check['message'] );
-
-		HttpMock::reset();
-		Storage::forget_probe();
-		$this->move();
-		$check = SiteHealth::check( 'storage' );
-		$this->assertSame( 'good', $check['status'] );
-		$this->assertContains( 'outside the public folder', $check['message'] );
+		$this->assertContains( 'encrypted', $check['message'] );
 		HttpMock::assertNoRequests();
 	}
 
-	public function test_moved_folder_keeps_old_files_working(): void {
-		$old = Storage::keep( Fixtures::file( 'old.pdf' ) );
-		$this->move();
-		$this->assertSame( wp_normalize_path( $this->moved ), Storage::base() );
-		$this->assertSame( '', Storage::public_url() );
-		$this->assertNull( Storage::is_exposed() );
-
-		$new = Storage::keep( Fixtures::file( 'new.pdf' ) );
-		$this->assertTrue( PathGuard::is_inside( wp_normalize_path( $new->path ), Storage::base() ), 'new files go to the moved folder' );
-		$this->assertTrue( is_file( Storage::base() . '/.htaccess' ) );
-		$this->assertTrue( PathGuard::is_safe( $new->path ), 'the moved folder is an allowed root' );
-		$this->assertTrue( PathGuard::is_safe( $old->path ), 'old files are still served' );
-
-		touch( $old->path, time() - 3 * DAY_IN_SECONDS );
-		touch( $new->path, time() - 3 * DAY_IN_SECONDS );
-		$older = array_map( 'wp_normalize_path', Storage::older_files( DAY_IN_SECONDS ) );
-		$this->assertContains( wp_normalize_path( $old->path ), $older, 'cleanup sees the old folder' );
-		$this->assertContains( wp_normalize_path( $new->path ), $older, 'cleanup sees the moved folder' );
-
-		$this->assertTrue( Storage::delete( $old ), 'a file of the old location can still be deleted' );
-		$this->assertTrue( Storage::delete( $new ) );
-	}
-
-	public function test_uninstall_with_a_moved_folder(): void {
-		$old = Storage::keep( Fixtures::file( 'old.pdf' ) );
-		$this->move();
-		$new = Storage::keep( Fixtures::file( 'new.pdf' ) );
-		$foreign = $this->moved . '/notes.txt';
-		file_put_contents( $foreign, 'not ours' );
-		mkdir( $this->moved . '/other' );
-		file_put_contents( $this->moved . '/other/index.php', '<?php' );
-
+	public function test_uninstall(): void {
+		$copy = Storage::keep( Fixtures::file() );
+		$this->assertNotSame( false, get_option( Storage::KEY_OPTION ) );
 		Settings::set( 'privacy.delete_on_uninstall', true );
 		Installer::uninstall_site();
-
-		$this->assertFalse( file_exists( $old->path ) );
-		$this->assertFalse( is_dir( Storage::default_base() ), 'the default folder is removed' );
-		$this->assertFalse( file_exists( $new->path ) );
-		$this->assertFalse( is_dir( dirname( $new->path ) ), 'empty month folder removed' );
-		$this->assertFalse( file_exists( $this->moved . '/.htaccess' ) );
-		$this->assertTrue( file_exists( $foreign ), 'files the plugin did not create stay' );
-		$this->assertTrue( file_exists( $this->moved . '/other/index.php' ), 'other folders are not entered' );
+		$this->assertFalse( file_exists( $copy->path ) );
+		$this->assertFalse( is_dir( Storage::base() ) );
+		$this->assertFalse( get_option( Storage::KEY_OPTION ) );
 		\AmirhpCom\FormsNotifier\Core\DbSchema::install();
 	}
 }

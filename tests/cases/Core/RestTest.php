@@ -67,7 +67,7 @@ final class RestTest extends TestCase {
 		$this->assertKeys( [ 'root', 'nonce' ], $d['rest'] );
 		$this->assertKeys( [ 'admin', 'assets', 'help', 'elementor_submissions' ], $d['urls'] );
 		$this->assertKeys( [ 'id', 'name', 'locale', 'caps', 'ui' ], $d['user'] );
-		$this->assertSame( [ 'manage' => true, 'forms' => true, 'submissions' => true, 'logs' => true ], $d['user']['caps'] );
+		$this->assertSame( [ 'manage' => true, 'forms' => true, 'submissions' => true, 'edit' => true, 'logs' => true ], $d['user']['caps'] );
 		$this->assertKeys( [ 'name', 'url', 'lang', 'locale', 'rtl', 'timezone', 'calendar' ], $d['site'] );
 		$this->assertKeys( [ 'provider', 'default', 'languages' ], $d['i18n'] );
 		$this->assertKeys( [ 'code', 'name', 'locale', 'rtl', 'default' ], $d['i18n']['languages'][0] );
@@ -284,7 +284,7 @@ final class RestTest extends TestCase {
 		$r = $this->call( 'GET', '/tools/export' );
 		$this->assertContains( 'attachment', $r->get_headers()['Content-Disposition'] );
 		$export = $this->data( $r );
-		$this->assertSame( 'forms-notifier-for-elementor', $export['plugin'] );
+		$this->assertSame( 'blackswan-forms-notifier-for-elementor', $export['plugin'] );
 		$this->assertSame( [ 'channels.fake.token' ], $export['secrets_needed'] );
 		$this->assertNotContains( 'never-exported-1', wp_json_encode( $export ) );
 		$this->assertSame( 44, $export['settings']['queue']['batch'] );
@@ -309,7 +309,7 @@ final class RestTest extends TestCase {
 
 	public function test_import_modes_and_errors(): void {
 		Settings::set_many( [ 'queue.batch' => 44, 'queue.ticker' => 'cron' ] );
-		$envelope = [ 'plugin' => 'forms-notifier-for-elementor', 'version' => '1.0.0', 'settings' => [ 'queue' => [ 'batch' => 7 ], 'general' => [ 'capture_mode' => 'zzz' ] ] ];
+		$envelope = [ 'plugin' => 'blackswan-forms-notifier-for-elementor', 'version' => '1.0.0', 'settings' => [ 'queue' => [ 'batch' => 7 ], 'general' => [ 'capture_mode' => 'zzz' ] ] ];
 		$d = $this->data( $this->call( 'POST', '/tools/import', [ 'data' => $envelope ] ) );
 		$this->assertSame( 7, Settings::get( 'queue.batch' ) );
 		$this->assertSame( 'cron', Settings::get( 'queue.ticker' ), 'merge keeps other values' );

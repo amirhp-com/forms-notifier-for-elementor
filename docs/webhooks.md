@@ -60,7 +60,7 @@ Developers can change the data with the filters `fnfe_webhook_payload` and `fnfe
 | `X-FNFE-Delivery` | 32 hex characters, the same on every attempt of one message: drop repeated deliveries by it |
 | `X-FNFE-Timestamp` | Unix time of this attempt |
 | `X-FNFE-Signature` | `v1=` + hex HMAC-SHA256 of `{timestamp}.{raw body}` with the signing secret; only when a secret is set |
-| `User-Agent` | `FormsNotifier/1.0.0` |
+| `User-Agent` | `FormsNotifier/1.0.1` |
 
 ## Answers and retries
 

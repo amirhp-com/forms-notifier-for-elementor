@@ -18,7 +18,7 @@ final class CapabilitiesTest extends TestCase {
 	}
 
 	public function test_default_mapping(): void {
-		$this->assertCount( 4, Capabilities::all() );
+		$this->assertCount( 5, Capabilities::all() );
 		foreach ( Capabilities::all() as $cap ) {
 			$this->assertSame( 'manage_options', Capabilities::map( $cap ) );
 		}

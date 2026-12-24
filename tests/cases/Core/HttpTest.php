@@ -183,7 +183,7 @@ final class HttpTest extends TestCase {
 		HttpMock::validate_only();
 		$this->filter( 'pre_option_home', static function () { return 'http://localhost'; } );
 		$this->assertNotSame( 'stopped', Http::get( 'http://localhost:9200/' )['error'] );
-		$this->assertSame( __( 'The address leads to a private network. Allow addresses on private networks under Advanced if this is intended.', 'forms-notifier-for-elementor' ), Http::get( 'http://localhost:9200/' )['error'] );
+		$this->assertSame( __( 'The address leads to a private network. Allow addresses on private networks under Advanced if this is intended.', 'blackswan-forms-notifier-for-elementor' ), Http::get( 'http://localhost:9200/' )['error'] );
 	}
 
 	public function test_allowed_hosts_keep_working(): void {

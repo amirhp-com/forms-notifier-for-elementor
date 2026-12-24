@@ -82,7 +82,9 @@ final class RestTest extends TestCase {
 		$this->filter( 'fnfe_capability', static function ( $cap, $own ) { return $own === 'fnfe_view_submissions' ? 'manage_options' : 'do_not_allow'; }, 10, 2 );
 		$id = $this->submission();
 		$this->assertSame( 200, $this->call( 'GET', '/submissions' )->get_status() );
-		$this->assertSame( 200, $this->call( 'POST', '/submissions/bulk', [ 'action' => 'read', 'ids' => [ $id ] ] )->get_status() );
+		$this->assertSame( 200, $this->call( 'GET', '/submissions/' . $id )->get_status() );
+		$this->assertSame( 403, $this->call( 'PATCH', '/submissions/' . $id, [ 'status' => 'trash' ] )->get_status(), 'reading is not changing' );
+		$this->assertSame( 403, $this->call( 'POST', '/submissions/bulk', [ 'action' => 'read', 'ids' => [ $id ] ] )->get_status() );
 		$this->assertSame( 403, $this->call( 'POST', '/submissions/bulk', [ 'action' => 'delete', 'ids' => [ $id ] ] )->get_status() );
 		$this->assertSame( 403, $this->call( 'DELETE', '/submissions/' . $id )->get_status() );
 		$this->assertSame( 403, $this->call( 'POST', '/submissions/import' )->get_status() );

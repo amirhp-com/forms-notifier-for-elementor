@@ -106,7 +106,7 @@ final class HealthCliTest extends TestCase {
 		Settings::set_secret( 'channels.fake.token', 'super-secret-value' );
 		$info = SiteHealth::debug_information( [] );
 		$this->assertNotContains( 'super-secret-value', wp_json_encode( $info ) );
-		$this->assertSame( FNFE_VERSION, $info['forms-notifier-for-elementor']['fields']['version']['value'] );
+		$this->assertSame( FNFE_VERSION, $info['blackswan-forms-notifier-for-elementor']['fields']['version']['value'] );
 	}
 
 	public function test_async_route_permission() {
@@ -168,8 +168,10 @@ final class HealthCliTest extends TestCase {
 		$this->assertSame( 0, $this->cli( 'fnfe digest --send' )->return_code );
 
 		$file = Db::uploads() . '/export.json';
-		$this->assertSame( 0, $this->cli( 'fnfe export --file=' . $file )->return_code );
-		$this->assertContains( 'forms-notifier-for-elementor', file_get_contents( $file ) );
+		$out  = $this->cli( 'fnfe export' );
+		$this->assertSame( 0, $out->return_code );
+		$this->assertContains( 'blackswan-forms-notifier-for-elementor', $out->stdout );
+		file_put_contents( $file, $out->stdout );
 		Settings::set( 'queue.batch', 7 );
 		$this->assertSame( 0, $this->cli( 'fnfe import ' . $file . ' --mode=replace' )->return_code );
 		$this->assertSame( 20, Settings::int( 'queue.batch' ) );

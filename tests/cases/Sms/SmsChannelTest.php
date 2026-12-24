@@ -387,7 +387,8 @@ final class SmsChannelTest extends ProviderTestCase {
 		$this->assertTrue( has_filter( 'fnfe_help_topics' ) !== false );
 		foreach ( [ 'sms_routing', 'sms_pattern', 'sms_credentials', 'sms_custom', 'whatsapp' ] as $id ) {
 			$this->assertTrue( $topics[ $id ]['title'] !== '' && $topics[ $id ]['body'] !== '', $id );
-			$this->assertSame( $topics[ $id ]['body'], wp_kses_post( $topics[ $id ]['body'] ) );
+			// WordPress 7.2 sorts the attributes.
+			$this->assertSame( $topics[ $id ]['body'], str_replace( 'rel="noopener noreferrer" target="_blank"', 'target="_blank" rel="noopener noreferrer"', wp_kses_post( $topics[ $id ]['body'] ) ) );
 		}
 		foreach ( array_keys( SmsModule::provider_classes() ) as $id ) {
 			if ( $id !== 'custom' ) {

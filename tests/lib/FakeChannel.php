@@ -230,6 +230,9 @@ final class FakeChannel implements ChannelInterface {
 		if ( $result instanceof \Throwable ) {
 			throw $result;
 		}
+		if ( $result instanceof \Closure ) {
+			return $result( $message );
+		}
 		return $result ?? SendResult::success( $this->id, 'fake ok', (string) count( self::$sent ) );
 	}
 

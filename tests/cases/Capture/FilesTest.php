@@ -132,7 +132,7 @@ final class FilesTest extends TestCase {
 		$copy = Storage::keep( $file );
 		$this->assertTrue( $copy->stored );
 		$this->assertTrue( $copy->exists() );
-		$this->assertMatches( '#/fnfe-files/\d{4}/\d{2}/[a-f0-9]{32}\.png$#', $copy->path );
+		$this->assertMatches( '#/fnfe-files/\d{4}/\d{2}/[a-f0-9]{32}\.bin$#', $copy->path );
 		$this->assertSame( 'photo.png', $copy->name );
 		$this->assertSame( 'image/png', $copy->mime );
 		$this->assertTrue( $copy->is_image() );

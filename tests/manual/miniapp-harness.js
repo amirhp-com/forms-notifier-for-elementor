@@ -4,7 +4,7 @@
 
 	const query = new URLSearchParams( window.location.search );
 	const run = query.get( 'run' ) || 'bridge';
-	const assets = '../../forms-notifier-for-elementor/assets/';
+	const assets = '../../blackswan-forms-notifier-for-elementor/assets/';
 	const platform = query.get( 'platform' ) || 'telegram';
 	const LIGHT = { bg_color: '#ffffff', secondary_bg_color: '#f1f1f4', section_bg_color: '#ffffff', text_color: '#000000', hint_color: '#999999', link_color: '#2481cc', button_color: '#40a7e3', button_text_color: '#ffffff', destructive_text_color: '#d14e4e' };
 	const DARK = { bg_color: '#17212b', secondary_bg_color: '#232e3c', section_bg_color: '#17212b', text_color: '#f5f5f5', hint_color: '#708499', link_color: '#6ab3f3', button_color: '#5288c1', button_text_color: '#ffffff', destructive_text_color: '#ec3942' };
