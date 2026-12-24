@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blackswan-forms-notifier-for-elementor\n"
-"POT-Creation-Date: 2026-12-24T12:44:08+00:00\n"
+"POT-Creation-Date: 2026-12-24T12:59:08+00:00\n"
 "PO-Revision-Date: 2026-11-26T07:10:52+00:00\n"
 "Last-Translator: Amirhossein Hosseinpour\n"
 "Language-Team: Persian\n"
@@ -568,7 +568,7 @@ msgstr "انتخاب کانال ارسال"
 msgid "Dismiss"
 msgstr "بستن"
 
-#: includes/Admin/Notices.php:56 includes/Rest/Controller.php:52
+#: includes/Admin/Notices.php:56 includes/Rest/Controller.php:67
 #: includes/Rest/FormsController.php:260
 #: includes/Rest/SubmissionsController.php:251
 #: includes/Rest/TemplateController.php:132
@@ -4931,7 +4931,7 @@ msgstr "این درگاه وضعیتش را گزارش نمی‌دهد."
 msgid "This gateway cannot send a test."
 msgstr "این درگاه نمی‌تواند پیام آزمایشی بفرستد."
 
-#: includes/Rest/Controller.php:276 assets/js/admin/fields.js:415
+#: includes/Rest/Controller.php:291 assets/js/admin/fields.js:415
 #: assets/js/admin/widgets/rules.js:66
 msgid ", "
 msgstr "، "

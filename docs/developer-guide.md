@@ -520,7 +520,7 @@ add_filter( 'fnfe_channel_schema', function ( $sections, $channel ) {
 
 #### `fnfe_capability`
 
-`string $wp_cap, string $fnfe_cap`. WordPress capability behind a plugin capability; the default is `manage_options` for all five: `fnfe_manage` (settings, channels, bots, tools, deleting), `fnfe_manage_forms` (settings of forms), `fnfe_view_submissions` (submissions and files), `fnfe_edit_submissions` (status of submissions, resend, retry, cancel, run the queue), `fnfe_view_logs` (read the message log).
+`string $wp_cap, string $fnfe_cap`. WordPress capability behind a plugin capability; the default is `manage_options` for all five: `fnfe_manage` (settings, channels, bots, tools, deleting), `fnfe_manage_forms` (settings of forms), `fnfe_view_submissions` (submissions and files), `fnfe_edit_submissions` (status of submissions, resend, retry, cancel, run the queue), only together with the capability to view them, `fnfe_view_logs` (read the message log).
 
 ```php
 add_filter( 'fnfe_capability', function ( $wp_cap, $fnfe_cap ) {
@@ -1440,7 +1440,7 @@ The schema decides what can be saved: unknown keys are rejected. Values of type 
 
 ## REST API
 
-Namespace `fnfe/v1`. Panel routes use the WordPress cookie and the header `X-WP-Nonce` (or an application password). Capabilities: **M** `fnfe_manage`, **F** `fnfe_manage_forms`, **S** `fnfe_view_submissions`, **E** `fnfe_edit_submissions`, **L** `fnfe_view_logs`; by default all five belong to `manage_options`.
+Namespace `fnfe/v1`. Panel routes use the WordPress cookie and the header `X-WP-Nonce` (or an application password). Capabilities: **M** `fnfe_manage`, **F** `fnfe_manage_forms`, **S** `fnfe_view_submissions`, **E** `fnfe_edit_submissions` (with S for submissions, with L for messages), **L** `fnfe_view_logs`; by default all five belong to `manage_options`.
 
 Lists answer `{ items, total, page, per_page }` (`per_page` at most 100). Errors: `{ code: "fnfe_...", message, data: { status, fields } }`. An ActionResult is `{ ok, message, level, rows, columns, data, html }`.
 

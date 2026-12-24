@@ -36,6 +36,21 @@ abstract class Controller {
 	abstract public function register_routes(): void;
 
 	/**
+	 * Permission callback factory: change something the user may also read. The answers of these routes hold what was
+	 * changed, so the right to change alone is not enough.
+	 *
+	 * @param string $view Plugin capability for reading it.
+	 */
+	protected function can_edit( string $view ): callable {
+		$read = $this->can( $view );
+		$edit = $this->can( Capabilities::EDIT );
+		return static function () use ( $read, $edit ) {
+			$allowed = $read();
+			return $allowed === true ? $edit() : $allowed;
+		};
+	}
+
+	/**
 	 * Permission callback factory: any of the given plugin caps.
 	 *
 	 * @param string ...$caps Plugin capabilities.

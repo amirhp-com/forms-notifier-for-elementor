@@ -93,6 +93,19 @@ final class RestTest extends TestCase {
 		$this->assertNotNull( SubmissionRepository::find( $id ) );
 	}
 
+	public function test_changing_needs_reading(): void {
+		$id = $this->submission();
+		wp_set_current_user( self::$admin );
+		$caps = [ 'fnfe_edit_submissions' ];
+		$this->filter( 'fnfe_capability', static function ( $cap, $own ) use ( &$caps ) { return in_array( $own, $caps, true ) ? 'manage_options' : 'do_not_allow'; }, 10, 2 );
+		$this->assertSame( 403, $this->call( 'PATCH', '/submissions/' . $id, [ 'status' => 'read' ] )->get_status(), 'the answer holds the submission' );
+		$this->assertSame( 403, $this->call( 'POST', '/submissions/' . $id . '/resend' )->get_status() );
+		$this->assertSame( 403, $this->call( 'POST', '/messages/1/retry' )->get_status() );
+		$caps[] = 'fnfe_view_submissions';
+		$this->assertSame( 200, $this->call( 'PATCH', '/submissions/' . $id, [ 'status' => 'read' ] )->get_status() );
+		$this->assertSame( 403, $this->call( 'POST', '/messages/1/retry' )->get_status() );
+	}
+
 	public function test_forms_list(): void {
 		$this->form();
 		$this->form( '46:bbb', [ 'name' => 'Alpha', 'source' => 'atomic' ] );

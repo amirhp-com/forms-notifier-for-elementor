@@ -35,7 +35,7 @@ final class SubmissionsController extends Controller {
 	/** Register the routes. */
 	public function register_routes(): void {
 		$view   = $this->can( Capabilities::SUBMISSIONS );
-		$edit   = $this->can( Capabilities::EDIT );
+		$edit   = $this->can_edit( Capabilities::SUBMISSIONS );
 		$manage = $this->can( Capabilities::MANAGE );
 		$id     = [
 			'id' => [

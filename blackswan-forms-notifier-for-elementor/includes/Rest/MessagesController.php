@@ -34,7 +34,7 @@ final class MessagesController extends Controller {
 	/** Register the routes. */
 	public function register_routes(): void {
 		$logs   = $this->can( Capabilities::LOGS );
-		$edit   = $this->can( Capabilities::EDIT );
+		$edit   = $this->can_edit( Capabilities::LOGS );
 		$manage = $this->can( Capabilities::MANAGE );
 		$id     = [
 			'id' => [

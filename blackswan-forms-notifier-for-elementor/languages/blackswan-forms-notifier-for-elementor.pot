@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T12:44:19+00:00\n"
+"POT-Creation-Date: 2026-12-24T12:59:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: blackswan-forms-notifier-for-elementor\n"
 
@@ -616,7 +616,7 @@ msgid "Dismiss"
 msgstr ""
 
 #: includes/Admin/Notices.php:56
-#: includes/Rest/Controller.php:52
+#: includes/Rest/Controller.php:67
 #: includes/Rest/FormsController.php:260
 #: includes/Rest/SubmissionsController.php:251
 #: includes/Rest/TemplateController.php:132
@@ -5077,7 +5077,7 @@ msgstr ""
 msgid "This gateway cannot send a test."
 msgstr ""
 
-#: includes/Rest/Controller.php:276
+#: includes/Rest/Controller.php:291
 #: assets/js/admin/fields.js:415
 #: assets/js/admin/widgets/rules.js:66
 msgid ", "
