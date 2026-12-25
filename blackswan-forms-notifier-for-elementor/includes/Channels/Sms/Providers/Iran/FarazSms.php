@@ -1,6 +1,6 @@
 <?php
 /**
- * FarazSMS / IranPayamak.
+ * Faraz SMS.
  *
  * https://farazsms.com/webservice/ (pattern request); the request of normal texts is not confirmed by public documentation.
  *
@@ -15,7 +15,7 @@ use AmirhpCom\FormsNotifier\Phone\Phone;
 
 defined( 'ABSPATH' ) || exit;
 
-/** FarazSMS on the IranPayamak web service. */
+/** Faraz SMS web service. */
 final class FarazSms extends AbstractIranProvider {
 
 	/** Id. */
@@ -25,7 +25,7 @@ final class FarazSms extends AbstractIranProvider {
 
 	/** Name. */
 	public function label(): string {
-		return 'FarazSMS / IranPayamak';
+		return 'Faraz SMS';
 	}
 
 	/** Website. */

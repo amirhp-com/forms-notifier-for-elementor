@@ -92,7 +92,7 @@ SMS gateways. The site owner chooses one, opens an account there and enters its 
 
 * Kavenegar (api.kavenegar.com), https://kavenegar.com/. The terms open from the public sign-up page of its panel (console.kavenegar.com), next to the checkbox that accepts them. No separate privacy policy was found on its public site. Contact: https://kavenegar.com/support/contact
 * IPPanel (edge.ippanel.com; legacy API ippanel.com), https://ippanel.com/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it.
-* FarazSMS / IranPayamak (api.iranpayamak.com). Terms: https://farazsms.com/terms-conditions/ No separate privacy policy was found on its public site.
+* Faraz SMS (api.iranpayamak.com). Terms: https://farazsms.com/terms-conditions/ No separate privacy policy was found on its public site.
 * MeliPayamak (rest.payamak-panel.com). Terms: https://www.melipayamak.com/rules/ No separate privacy policy was found on its public site.
 * SMS.ir (api.sms.ir). Terms: https://sms.ir/terms-and-conditions/ No separate privacy policy was found on its public site.
 * Ghasedak (gateway.ghasedak.me), https://ghasedak.me/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it.
