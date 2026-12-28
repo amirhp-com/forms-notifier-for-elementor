@@ -118,7 +118,6 @@ final class SmsHelp {
 			'limosms'     => $api_key,
 			'asanak'      => __( 'Use the web service username and password of the panel.', 'blackswan-forms-notifier-for-elementor' ),
 			'payamresan'  => $api_key,
-			'parsgreen'   => __( 'Copy the signature (API key) of the web service from the panel.', 'blackswan-forms-notifier-for-elementor' ),
 			'raygansms'   => __( 'Use the username and password of the panel. The support of RayganSMS switches the web service on.', 'blackswan-forms-notifier-for-elementor' ),
 			'farazlegacy' => __( 'Use the username and password of the panel.', 'blackswan-forms-notifier-for-elementor' ),
 			'twilio'      => __( 'Account SID and auth token are on the first page of the console. Buy a number or create a messaging service for the sender.', 'blackswan-forms-notifier-for-elementor' ),

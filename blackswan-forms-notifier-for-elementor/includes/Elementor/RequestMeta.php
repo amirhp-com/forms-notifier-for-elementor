@@ -16,14 +16,17 @@ final class RequestMeta {
 
 	private const UTM = [ 'source', 'medium', 'campaign', 'term', 'content' ];
 
-	/** Meta of the current form request. */
-	public static function from_post(): array {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Elementor's public form endpoint has no nonce by design (pages are cached); the values are facts for the record and are never acted upon.
-		$referrer = isset( $_POST['referrer'] ) && is_string( $_POST['referrer'] ) ? esc_url_raw( wp_unslash( $_POST['referrer'] ) ) : '';
-		$title    = isset( $_POST['referer_title'] ) && is_string( $_POST['referer_title'] ) ? sanitize_text_field( wp_unslash( $_POST['referer_title'] ) ) : '';
-		$queried  = isset( $_POST['queried_id'] ) && is_scalar( $_POST['queried_id'] ) ? absint( wp_unslash( $_POST['queried_id'] ) ) : 0;
-		// phpcs:enable
-		return self::build( $referrer, $title, $queried );
+	/**
+	 * Meta of a form record. Elementor read and cleaned the request already: this takes the page from the record and
+	 * the post from the global post Elementor set, and looks at no request data itself.
+	 *
+	 * @param object $record Form_Record.
+	 */
+	public static function from_record( $record ): array {
+		$meta  = is_callable( [ $record, 'get_form_meta' ] ) ? (array) $record->get_form_meta( [ 'page_url', 'page_title' ] ) : [];
+		$url   = $meta['page_url']['value'] ?? '';
+		$title = $meta['page_title']['value'] ?? '';
+		return self::build( is_string( $url ) ? $url : '', is_string( $title ) ? $title : '', absint( get_the_ID() ) );
 	}
 
 	/**
@@ -37,7 +40,11 @@ final class RequestMeta {
 		$url  = esc_url_raw( $referrer, [ 'http', 'https' ] );
 		$url  = strpos( $url, 'preview' ) === false ? $url : remove_query_arg( [ 'preview_id', 'preview_nonce', 'preview' ], $url );
 		$user = wp_get_current_user();
-		if ( $title === '' && $queried_id > 0 && get_post( $queried_id ) ) {
+		if ( ! self::is_public( $queried_id ) ) {
+			// The browser names the post. Nothing of a post the public cannot read may reach a message or an auto-reply.
+			$queried_id = 0;
+		}
+		if ( $title === '' && $queried_id > 0 ) {
 			$title = get_the_title( $queried_id );
 		}
 		return [
@@ -53,6 +60,16 @@ final class RequestMeta {
 			'locale'     => determine_locale(),
 			'utm'        => self::utm( $url ),
 		];
+	}
+
+	/**
+	 * Everybody can read the post: published, of a public type, without a password.
+	 *
+	 * @param int $post_id Post.
+	 */
+	private static function is_public( int $post_id ): bool {
+		$post = $post_id > 0 ? get_post( $post_id ) : null;
+		return $post && $post->post_password === '' && is_post_publicly_viewable( $post );
 	}
 
 	/**

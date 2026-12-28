@@ -27,6 +27,9 @@ final class CaptureTest extends TestCase {
 
 	private $server = [];
 
+	/** @var int[] posts to remove */
+	private $pages = [];
+
 	public function setUp(): void {
 		Db::reset();
 		$this->skipped  = [];
@@ -43,6 +46,11 @@ final class CaptureTest extends TestCase {
 		$_SERVER = $this->server;
 		$_POST   = [];
 		$_FILES  = [];
+		unset( $GLOBALS['post'] );
+		foreach ( $this->pages as $id ) {
+			wp_delete_post( $id, true );
+		}
+		$this->pages = [];
 		Settings::clear_overlay();
 	}
 
@@ -299,20 +307,45 @@ final class CaptureTest extends TestCase {
 		$_POST = [
 			'referrer'      => 'https://example.com/en/contact/?utm_source=news&utm_campaign=spring%20sale&utm_term[]=x',
 			'referer_title' => 'Contact \"us\" <b>',
-			'queried_id'    => '77',
 		];
+		$page            = $this->page( 'publish' );
+		$GLOBALS['post'] = get_post( $page );
 		$s = $this->submit( [ 'name' => 'Sara' ], $this->settings( [ $this->row( 'name' ) ] ) );
 		$this->assertSame( 'https://example.com/en/contact/?utm_source=news&utm_campaign=spring%20sale&utm_term%5B%5D=x', str_replace( [ '[', ']' ], [ '%5B', '%5D' ], $s->meta['page_url'] ) );
 		$this->assertContains( 'Contact "us"', $s->meta['page_title'] );
-		$this->assertSame( 77, $s->meta['queried_id'] );
+		$this->assertSame( $page, $s->meta['queried_id'] );
 		$this->assertSame( [ 'source' => 'news', 'campaign' => 'spring sale' ], $s->meta['utm'] );
 		$this->assertSame( '203.0.113.57', $s->meta['user_ip'] );
 		$this->assertSame( 'Test Agent/1.0', $s->meta['user_agent'] );
 		$this->assertFalse( isset( $s->meta['form'] ) );
 	}
 
+	private function page( string $status, array $args = [] ): int {
+		$id            = (int) wp_insert_post( array_merge( [ 'post_type' => 'page', 'post_title' => 'Secret plan', 'post_status' => $status ], $args ) );
+		$this->pages[] = $id;
+		return $id;
+	}
+
+	public function test_title_of_the_page(): void {
+		$settings = $this->settings( [ $this->row( 'name' ) ] );
+		$cases    = [
+			[ $this->page( 'publish' ), true ],
+			[ $this->page( 'private' ), false ],
+			[ $this->page( 'draft' ), false ],
+			[ $this->page( 'publish', [ 'post_password' => 'x' ] ), false ],
+		];
+		// Also signed in: the answer goes to the submitter and to other people.
+		foreach ( $cases as $i => $case ) {
+			$_POST           = [ 'referrer' => 'https://example.com/?n=' . $i, 'queried_id' => (string) $cases[1][0] ];
+			$GLOBALS['post'] = get_post( $case[0] );
+			$s               = $this->submit( [ 'name' => 'Sara ' . $i ], $settings );
+			$this->assertSame( $case[1] ? 'Secret plan' : '', $s->meta['page_title'], 'case ' . $i );
+			$this->assertSame( $case[1] ? $case[0] : 0, $s->meta['queried_id'], 'case ' . $i );
+		}
+	}
+
 	public function test_hostile_meta(): void {
-		$_POST = [ 'referrer' => 'javascript:alert(1)', 'referer_title' => [ 'x' ], 'queried_id' => [ '1' ] ];
+		$_POST = [ 'referrer' => 'javascript:alert(1)', 'referer_title' => [ 'x' ] ];
 		$s     = $this->submit( [ 'name' => 'Sara' ], $this->settings( [ $this->row( 'name' ) ] ) );
 		$this->assertSame( '', $s->meta['page_url'] );
 		$this->assertSame( '', $s->meta['page_title'] );

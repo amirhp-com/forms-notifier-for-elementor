@@ -301,32 +301,6 @@ final class IranProvidersTest extends ProviderTestCase {
 		$this->needs_sender( 'payamresan', [ 'api_key' => self::KEY ] );
 	}
 
-	public function test_parsgreen(): void {
-		$base = 'https://sms.parsgreen.ir/Apiv2/Message/';
-		$auth = [ 'Authorization' => 'BASIC APIKEY:' . self::KEY ];
-		$ok   = [ 'R_Success' => true, 'R_Code' => 0, 'R_Message' => 'ok' ];
-		$this->golden( [
-			'id'       => 'parsgreen',
-			'settings' => [ 'api_key' => self::KEY, 'sender' => '10001' ],
-			'optional' => [ 'sender' ],
-			'secrets'  => [ self::KEY ],
-			'text'     => [ 'سلام', 'POST', $base . 'SendSms', $auth, [ 'SmsBody' => 'سلام', 'Mobiles' => [ '09120000000' ], 'SmsNumber' => '10001' ], $ok, '' ],
-			'pattern'  => [
-				[ $this->pattern( '12', [ 'x' => 'a', 'code' => '5555' ] ), 'POST', $base . 'SendOtp', $auth, [ 'Mobile' => '09120000000', 'SmsCode' => '5555', 'TemplateId' => 12, 'AddName' => false ], $ok, '' ],
-				[ $this->pattern( '12', [ 1 => 'b', 0 => 'a' ] ), 'POST', $base . 'SendOtp', $auth, [ 'Mobile' => '09120000000', 'SmsCode' => 'a', 'TemplateId' => 12, 'AddName' => false ], $ok, '' ],
-			],
-			'failures' => [
-				[ 'Authorization Failed', 403, true, 'Authorization Failed' ],
-				[ [ 'R_Success' => false, 'R_Code' => 7, 'R_Error' => 'x', 'R_Message' => 'bad line' ], 200, false, '7 bad line' ],
-				[ [ 'R_Success' => false, 'R_Code' => 3, 'R_Error' => 'denied' ], 403, true, '3 denied' ],
-			],
-		] );
-		$provider = $this->provider( 'parsgreen', [ 'api_key' => self::KEY ] );
-		HttpMock::reset();
-		$this->assertTrue( $provider->send( self::IR, $this->message( '', $this->pattern( '12', [] ) ) )->permanent );
-		HttpMock::assertNoRequests();
-	}
-
 	public function test_farazlegacy(): void {
 		$login = [ 'uname' => 'fakeuser', 'pass' => 'fake-password' ];
 		$get   = 'https://ippanel.com/patterns/pattern?username=fakeuser&password=fake-password&from=3000505&to=' . rawurlencode( '["09120000000"]' ) . '&input_data=';

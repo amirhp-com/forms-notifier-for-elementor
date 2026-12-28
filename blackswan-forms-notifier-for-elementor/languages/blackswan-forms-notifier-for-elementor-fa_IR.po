@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blackswan-forms-notifier-for-elementor\n"
-"POT-Creation-Date: 2026-12-24T12:59:08+00:00\n"
+"POT-Creation-Date: 2026-12-28T21:17:49+00:00\n"
 "PO-Revision-Date: 2026-11-26T07:10:52+00:00\n"
 "Last-Translator: Amirhossein Hosseinpour\n"
 "Language-Team: Persian\n"
@@ -2582,7 +2582,6 @@ msgid "Rial"
 msgstr "ریال"
 
 #: includes/Channels/Sms/Providers/Iran/Kavenegar.php:53
-#: includes/Channels/Sms/Providers/Iran/ParsGreen.php:42
 msgid "Empty uses the default line of the account."
 msgstr "خالی یعنی استفاده از خط پیش‌فرض حساب."
 
@@ -2667,22 +2666,6 @@ msgstr "یکی از متغیرها پیوند دارد."
 #: includes/Channels/Sms/Providers/Iran/MeliPayamak.php:135
 msgid "The IP address of this site is not allowed."
 msgstr "نشانی IP این سایت مجاز نیست."
-
-#: includes/Channels/Sms/Providers/Iran/ParsGreen.php:41
-msgid "API key (signature)"
-msgstr "کلید API (امضا)"
-
-#: includes/Channels/Sms/Providers/Iran/ParsGreen.php:43
-msgid "Greet the receiver by name in templates"
-msgstr "در قالب‌ها گیرنده را با نامش خطاب کن"
-
-#: includes/Channels/Sms/Providers/Iran/ParsGreen.php:45
-msgid "Pattern code is the template id. A template takes one value: the variable named code, or else the first one."
-msgstr "کد پترن همان شناسه قالب است. هر قالب یک مقدار می‌گیرد: متغیری با نام code، وگرنه اولین متغیر."
-
-#: includes/Channels/Sms/Providers/Iran/ParsGreen.php:70
-msgid "A ParsGreen template needs a value."
-msgstr "قالب پارس‌گرین به یک مقدار نیاز دارد."
 
 #: includes/Channels/Sms/Providers/Iran/PayamResan.php:43
 msgid "Pattern code is the template key. Variables are sent in order as p1 to p10; names are ignored."
@@ -3001,78 +2984,74 @@ msgid "Use the web service username and password of the panel."
 msgstr "از نام کاربری و رمز عبور وب‌سرویس پنل استفاده کنید."
 
 #: includes/Channels/Sms/SmsHelp.php:121
-msgid "Copy the signature (API key) of the web service from the panel."
-msgstr "امضای وب‌سرویس (کلید API) را از پنل کپی کنید."
-
-#: includes/Channels/Sms/SmsHelp.php:122
 msgid "Use the username and password of the panel. The support of RayganSMS switches the web service on."
 msgstr "از نام کاربری و رمز عبور پنل استفاده کنید. پشتیبانی رایگان اس‌ام‌اس وب‌سرویس را فعال می‌کند."
 
-#: includes/Channels/Sms/SmsHelp.php:123
+#: includes/Channels/Sms/SmsHelp.php:122
 msgid "Use the username and password of the panel."
 msgstr "از نام کاربری و رمز عبور پنل استفاده کنید."
 
-#: includes/Channels/Sms/SmsHelp.php:124
+#: includes/Channels/Sms/SmsHelp.php:123
 msgid "Account SID and auth token are on the first page of the console. Buy a number or create a messaging service for the sender."
 msgstr "مقدارهای Account SID و Auth token در صفحه اول کنسول هستند. برای فرستنده یک شماره بخرید یا یک سرویس پیام‌رسانی بسازید."
 
-#: includes/Channels/Sms/SmsHelp.php:125
+#: includes/Channels/Sms/SmsHelp.php:124
 msgid "API key and API secret are in the API settings of the dashboard."
 msgstr "مقدارهای API key و API secret در تنظیمات API داشبورد هستند."
 
-#: includes/Channels/Sms/SmsHelp.php:126
+#: includes/Channels/Sms/SmsHelp.php:125
 msgid "Auth ID and auth token are on the first page of the console."
 msgstr "مقدارهای Auth ID و Auth token در صفحه اول کنسول هستند."
 
-#: includes/Channels/Sms/SmsHelp.php:127
+#: includes/Channels/Sms/SmsHelp.php:126
 msgid "Create an access key in the developer settings. Its beginning names the region."
 msgstr "در تنظیمات توسعه‌دهندگان یک کلید دسترسی بسازید. ابتدای آن نام منطقه را نشان می‌دهد."
 
-#: includes/Channels/Sms/SmsHelp.php:128
+#: includes/Channels/Sms/SmsHelp.php:127
 msgid "Username and API key are behind \"API credentials\" in the dashboard."
 msgstr "نام کاربری و کلید API در بخش «API credentials» داشبورد هستند."
 
-#: includes/Channels/Sms/SmsHelp.php:129
+#: includes/Channels/Sms/SmsHelp.php:128
 msgid "The base address and the API key are on the first page of the portal."
 msgstr "نشانی پایه و کلید API در صفحه اول پرتال هستند."
 
-#: includes/Channels/Sms/SmsHelp.php:130
+#: includes/Channels/Sms/SmsHelp.php:129
 msgid "Create a V2 API key in the account settings of the portal."
 msgstr "در تنظیمات حساب پرتال یک کلید API نسخه V2 بسازید."
 
-#: includes/Channels/Sms/SmsHelp.php:131
+#: includes/Channels/Sms/SmsHelp.php:130
 msgid "Create an API key under \"SMTP and API\" in the account menu."
 msgstr "در منوی حساب، بخش «SMTP and API»، یک کلید API بسازید."
 
-#: includes/Channels/Sms/SmsHelp.php:132
+#: includes/Channels/Sms/SmsHelp.php:131
 msgid "Create an API key in the API clients section."
 msgstr "در بخش API clients یک کلید API بسازید."
 
-#: includes/Channels/Sms/SmsHelp.php:133
+#: includes/Channels/Sms/SmsHelp.php:132
 msgid "API username and password are on the account page."
 msgstr "نام کاربری و رمز عبور API در صفحه حساب هستند."
 
-#: includes/Channels/Sms/SmsHelp.php:134
+#: includes/Channels/Sms/SmsHelp.php:133
 msgid "Create an OAuth token in the API settings of the panel."
 msgstr "در تنظیمات API پنل یک توکن OAuth بسازید."
 
-#: includes/Channels/Sms/SmsHelp.php:135
+#: includes/Channels/Sms/SmsHelp.php:134
 msgid "Create an auth key in the account menu. The template id is in the SMS section."
 msgstr "در منوی حساب یک Auth key بسازید. شناسه قالب در بخش SMS است."
 
-#: includes/Channels/Sms/SmsHelp.php:136
+#: includes/Channels/Sms/SmsHelp.php:135
 msgid "Use the user code and the password of an API sub-user; the message header must be approved."
 msgstr "از کد کاربر و رمز عبور یک زیرکاربر API استفاده کنید؛ سرآیند پیام باید تأیید شده باشد."
 
-#: includes/Channels/Sms/SmsHelp.php:137
+#: includes/Channels/Sms/SmsHelp.php:136
 msgid "Use a live access key of the older dashboard."
 msgstr "از یک کلید دسترسی live در داشبورد قدیمی استفاده کنید."
 
-#: includes/Channels/Sms/SmsHelp.php:138
+#: includes/Channels/Sms/SmsHelp.php:137
 msgid "Set up the gateway in the WP SMS plugin."
 msgstr "درگاه را در افزونه WP SMS تنظیم کنید."
 
-#: includes/Channels/Sms/SmsHelp.php:139
+#: includes/Channels/Sms/SmsHelp.php:138
 msgid "Set up the gateway in the Persian WooCommerce SMS plugin."
 msgstr "درگاه را در افزونه پیامک ووکامرس فارسی تنظیم کنید."
 
@@ -4172,13 +4151,13 @@ msgstr "ارسال ناموفق بود."
 
 #. translators: %1$s: element id of a form without a name
 #: includes/Elementor/AbstractRecordSource.php:275
-#: includes/Elementor/AtomicFormSource.php:181
+#: includes/Elementor/AtomicFormSource.php:184
 #: includes/Elementor/FormScanner.php:318
 #, php-format
 msgid "Form %1$s"
 msgstr "فرم %1$s"
 
-#: includes/Elementor/AtomicFormSource.php:56
+#: includes/Elementor/AtomicFormSource.php:59
 msgid "Atomic form"
 msgstr "فرم اتمی"
 

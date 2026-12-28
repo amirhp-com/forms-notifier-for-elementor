@@ -29,6 +29,9 @@ final class AtomicFormSource implements FormSourceInterface {
 
 	private const BASE = '\ElementorPro\Modules\AtomicForm\Actions\Action_Base';
 
+	/** Nonce action of Elementor's atomic forms. */
+	private const NONCE = 'elementor_pro_atomic_forms_send_form';
+
 	private const FORM = 'e-form';
 
 	/** Action that saves Elementor's own submission; it runs first. */
@@ -277,7 +280,11 @@ final class AtomicFormSource implements FormSourceInterface {
 	 * @return string[]
 	 */
 	private static function client_names( string $field_id ): array {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Elementor verified its nonce before; only display names are read and AttachmentFactory sanitises them.
+		$nonce = isset( $_POST['_nonce'] ) && is_string( $_POST['_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
+			return [];
+		}
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Only display names are read and AttachmentFactory sanitises them.
 		$fields = isset( $_POST['form_fields'] ) && is_array( $_POST['form_fields'] ) ? $_POST['form_fields'] : [];
 		$out    = [];
 		foreach ( $fields as $index => $field ) {

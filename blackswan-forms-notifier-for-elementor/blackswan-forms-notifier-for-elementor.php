@@ -3,7 +3,7 @@
  * Plugin Name:       BlackSwan Forms Notifier for Elementor
  * Plugin URI:        https://github.com/amirhp-com/forms-notifier-for-elementor
  * Description:       Send Elementor form submissions to Telegram, Bale, SMS, WhatsApp, email and webhooks, with templates, logs and retries.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -30,7 +30,7 @@ if ( defined( 'FNFE_VERSION' ) ) {
 	return;
 }
 
-define( 'FNFE_VERSION', '1.0.1' );
+define( 'FNFE_VERSION', '1.0.2' );
 define( 'FNFE_DB_VERSION', '1' );
 define( 'FNFE_FILE', __FILE__ );
 define( 'FNFE_DIR', plugin_dir_path( __FILE__ ) );

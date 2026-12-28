@@ -38,7 +38,6 @@ Only the line `pattern:` followed by one word starts a pattern: "Pattern: your d
 | LimoSMS (`limosms`) | Pattern id | In order |
 | Asanak (`asanak`) | Template id | By name |
 | Payam-resan (`payamresan`) | Template key | In order as `p1` to `p10` |
-| ParsGreen (`parsgreen`) | Template id | One value: the variable `code`, or else the first one |
 | Twilio (`twilio`) | Content SID starting with `HX` | Numbered as 1, 2, 3; named by name |
 | Brevo (`brevo`) | Numeric template id | By name |
 | MSG91 (`msg91`) | Template id (MSG91 sends templates only) | Case-sensitive names, numbered ones as `VAR1` ... |
@@ -47,7 +46,7 @@ Only the line `pattern:` followed by one word starts a pattern: "Pattern: your d
 | Custom HTTP gateway (`custom`) | Placeholders `{pattern_code}`, `{var:NAME}`, `{var:0}` in "Body for patterns" | |
 | RayganSMS, Vonage, Plivo, Bird, ClickSend, Infobip, Telnyx, SMS.to, 46elks, SMSAPI, NetGSM, MessageBird | No patterns | The normal text after `---` is sent |
 
-Gateways whose request format could not be fully confirmed with public documentation show a notice in the settings: **FarazSMS** (normal text and balance), **ParsGreen**, **legacy IPPanel/FarazSMS API**, **ClickSend**, **NetGSM**; for WhatsApp **UltraMsg**, **Evolution API** and **whapi.cloud**. Send a test before you rely on them.
+Gateways whose request format could not be fully confirmed with public documentation show a notice in the settings: **FarazSMS** (normal text and balance), **legacy IPPanel/FarazSMS API**, **ClickSend**, **NetGSM**; for WhatsApp **UltraMsg**, **Evolution API** and **whapi.cloud**. Send a test before you rely on them.
 
 ## WhatsApp templates
 

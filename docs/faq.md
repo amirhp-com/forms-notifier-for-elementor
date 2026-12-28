@@ -25,7 +25,7 @@ Another notification (for example Elementor's own email action) may send it too.
 A backup gateway is tried only when the first one clearly refused or could not be reached. An answer the plugin does not understand is treated as final. A gateway that did not answer in time is retried, unless you switch off **Retry after a timeout** on the SMS or WhatsApp screen.
 
 **Which SMS gateways are not fully confirmed?**
-FarazSMS (normal text, balance), ParsGreen, the legacy IPPanel/FarazSMS API, ClickSend, NetGSM, and for WhatsApp UltraMsg, Evolution API and whapi.cloud. Their settings show a notice; send a test first.
+FarazSMS (normal text, balance), the legacy IPPanel/FarazSMS API, ClickSend, NetGSM, and for WhatsApp UltraMsg, Evolution API and whapi.cloud. Their settings show a notice; send a test first.
 
 **Where are tokens stored?**
 Encrypted in the database with a key made from the salts of the site. If the salts change, enter the tokens again. Constants in wp-config.php work too.

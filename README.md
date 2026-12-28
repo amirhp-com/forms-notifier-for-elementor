@@ -9,7 +9,7 @@ Free WordPress plugin by [Amirhossein Hosseinpour](https://amirhp.com/). Licence
 ## What it does
 
 - Notices every submission of Elementor Pro forms (classic and atomic) and Hello Plus forms, without extra setup.
-- 19 channels: Telegram, Bale, SMS (28 gateways plus pass-through and custom HTTP), WhatsApp (10 gateways), email, webhooks (n8n, Make, Zapier, Pabbly Connect, IFTTT), Slack, Discord, Google Chat, Microsoft Teams, Mattermost, Rocket.Chat, ntfy, Pushover, Gotify, Eitaa, Rubika, Soroush Plus, Gap.
+- 19 channels: Telegram, Bale, SMS (27 gateways plus pass-through and custom HTTP), WhatsApp (10 gateways), email, webhooks (n8n, Make, Zapier, Pabbly Connect, IFTTT), Slack, Discord, Google Chat, Microsoft Teams, Mattermost, Rocket.Chat, ntfy, Pushover, Gotify, Eitaa, Rubika, Soroush Plus, Gap.
 - Bots that find groups and topics, answer commands and carry action buttons; a Mini App inside Telegram and Bale.
 - Templates per channel and form with tags, filters, conditions and texts per language (WPML, Polylang).
 - Queue, retries, message log, backup channel, failure alerts, digest, quiet hours, rules.
@@ -50,7 +50,7 @@ php tests/unit.php             # tests without WordPress
 
 افزونه‌ی «BlackSwan Forms Notifier for Elementor» هر فرمی را که در المنتور ارسال می‌شود به تلگرام، بله، پیامک، واتس‌اپ، ایمیل، وب‌هوک و ابزارهای اتوماسیون می‌فرستد. پیام‌ها در پس‌زمینه ارسال می‌شوند، اگر سرویسی در دسترس نباشد دوباره تلاش می‌شود و پاسخ هر سرویس در گزارش ثبت می‌شود.
 
-- سی‌ویک درگاه پیامک ایرانی و خارجی، با ارسال پترن، درگاه پشتیبان و درگاه جدا برای هر کشور
+- سی درگاه پیامک ایرانی و خارجی، با ارسال پترن، درگاه پشتیبان و درگاه جدا برای هر کشور
 - ربات تلگرام و بله با شناسایی خودکار گروه‌ها و تاپیک‌ها، دستورها و دکمه‌های شیشه‌ای
 - مینی‌اپ داخل تلگرام و بله، بدون بارگذاری اسکریپت از سرورهای دیگر
 - قالب پیام برای هر کانال و هر فرم، با متن جدا برای هر زبان

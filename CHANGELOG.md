@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- The page address and title of a submission come from the form record of Elementor; the plugin reads no request data for them. A post that is not public (draft, private, password) is ignored: its title could reach an auto-reply before.
+- Names of files from atomic forms are read only after the nonce of the form was checked.
+- The SMS gateway ParsGreen is removed: it publishes no terms of service. Sites that use it can switch to the custom HTTP gateway.
+- The readme links to the terms of every SMS gateway.
+
 ## 1.0.1
 
 - New name, folder and text domain: BlackSwan Forms Notifier for Elementor. Deactivate 1.0.0 before activating it; settings and submissions are kept.

@@ -177,7 +177,7 @@ final class SourcesTest extends TestCase {
 		$source->wrap_actions();
 
 		$path    = $this->upload( 'png', $this->png() );
-		$_POST   = [ 'form_fields' => [ [ 'id' => 'f-name' ], [ 'id' => 'f-file' ] ] ];
+		$_POST   = [ '_nonce' => wp_create_nonce( 'elementor_pro_atomic_forms_send_form' ), 'form_fields' => [ [ 'id' => 'f-name' ], [ 'id' => 'f-file' ] ] ];
 		$_FILES  = [ 'form_fields' => [ 'name' => [ 1 => [ 'value' => [ 'Photo one.png' ] ] ], 'error' => [ 1 => [ 'value' => [ 0 ] ] ] ] ];
 		$data    = [ 'f-name' => 'Sara', 'f-list' => [ 'a', 'b' ], 'f-pass' => 'Hunter2-Clear', 'f-file' => [ 'https://example.com/p.png' ] ];
 		$context = [

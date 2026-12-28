@@ -4,7 +4,7 @@ Tags: elementor, forms, telegram, sms, notifications
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ The plugin is free. It is not affiliated with or endorsed by Elementor or by any
 * Elementor Pro forms (classic and atomic) and Hello Plus forms, found on their own, also in popups and templates. No form action needed.
 * 19 channels: Telegram, Bale, SMS, WhatsApp, email, webhooks, Slack, Discord, Google Chat, Microsoft Teams, Mattermost, Rocket.Chat, ntfy, Pushover, Gotify, Eitaa, Rubika, Soroush Plus, Gap.
 * Bots that find groups and topics, answer commands and carry buttons; a Mini App inside Telegram and Bale.
-* 28 SMS gateways plus WP SMS, Persian WooCommerce SMS and a custom HTTP gateway; 10 WhatsApp gateways.
+* 27 SMS gateways plus WP SMS, Persian WooCommerce SMS and a custom HTTP gateway; 10 WhatsApp gateways.
 * Templates per channel and form, rules, uploaded files as files or signed links.
 * Saved submissions, message log, retries, failure alerts, digest, quiet hours.
 * WPML, Polylang, full Persian translation, privacy tools, WP-CLI, REST API and hooks.
@@ -90,19 +90,18 @@ Messengers:
 
 SMS gateways. The site owner chooses one, opens an account there and enters its API key; nothing is sent to any other gateway. Sent to the chosen gateway for each text message: the phone number of the receiver, the text or the pattern values (they can hold form fields), the sender line and the credentials. Balance and status checks send the credentials only:
 
-* Kavenegar (api.kavenegar.com), https://kavenegar.com/. The terms open from the public sign-up page of its panel (console.kavenegar.com), next to the checkbox that accepts them. No separate privacy policy was found on its public site. Contact: https://kavenegar.com/support/contact
-* IPPanel (edge.ippanel.com; legacy API ippanel.com), https://ippanel.com/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it.
-* FarazSMS / IranPayamak (api.iranpayamak.com). Terms: https://farazsms.com/terms-conditions/ No separate privacy policy was found on its public site.
-* MeliPayamak (rest.payamak-panel.com). Terms: https://www.melipayamak.com/rules/ No separate privacy policy was found on its public site.
-* SMS.ir (api.sms.ir). Terms: https://sms.ir/terms-and-conditions/ No separate privacy policy was found on its public site.
-* Ghasedak (gateway.ghasedak.me), https://ghasedak.me/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it.
-* Mediana (api.mediana.ir), https://mediana.ir/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it: https://mediana.ir/contact-us/
+* Kavenegar (api.kavenegar.com). Used to send text messages when the site owner chose it: it receives the phone number, the text or template values, the sender line and the API key, each time a message is sent. Terms: https://console.kavenegar.com/membership/signup (public page, no account needed: press the words next to the checkbox above the sign-up button; the site answers networks in Iran). It publishes no separate privacy policy. Questions about data: https://kavenegar.com/support/contact
+* IPPanel (edge.ippanel.com; legacy API ippanel.com). Used to send text messages when the site owner chose it: it receives the phone number, the text or template values, the sender line and the API key, each time a message is sent. Terms: https://ippanel.com/login (public page, no account needed: press the button with the Persian words for "terms" under the form). It publishes no separate privacy policy.
+* FarazSMS / IranPayamak (api.iranpayamak.com). Terms: https://farazsms.com/terms-conditions/ It publishes no separate privacy policy.
+* MeliPayamak (rest.payamak-panel.com). Terms: https://www.melipayamak.com/rules/ It publishes no separate privacy policy.
+* SMS.ir (api.sms.ir). Terms: https://sms.ir/terms-and-conditions/ It publishes no separate privacy policy.
+* Ghasedak (gateway.ghasedak.me). Used to send text messages when the site owner chose it: it receives the phone number, the text or template values, the sender line and the API key, each time a message is sent. Terms: https://my.ghasedaksms.com/panel/auth/sign-up/ (public page, no account needed: press the checkbox text about the terms). It publishes no separate privacy policy.
+* Mediana (api.mediana.ir). Used to send text messages when the site owner chose it: it receives the phone number, the text or template values, the sender line and the API key, each time a message is sent. Terms: https://app.mediana.ir/register (public page, no account needed: press the blue Persian words for "terms" under the form). It publishes no separate privacy policy. Questions about data: https://mediana.ir/contact-us/
 * Amoot SMS (portal.amootsms.com). Terms: https://hub.amootsoft.com/payamak/terms Privacy: https://hub.amootsoft.com/payamak/privacy-policy
-* LimoSMS (api.limosms.com). Terms: https://limosms.com/rules/ No separate privacy policy was found on its public site.
-* Asanak (sms.asanak.ir). Terms: https://www.asanak.com/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86-%D9%88-%D9%85%D9%82%D8%B1%D8%B1%D8%A7%D8%AA/ No separate privacy policy was found on its public site.
-* Payam-resan (api.sms-webservice.com), https://payam-resan.com/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it.
-* ParsGreen (sms.parsgreen.ir), https://www.parsgreen.com/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it: https://www.parsgreen.com/Contactus
-* RayganSMS (raygansms.com), https://raygansms.com/. No public terms or privacy page was found on its site (December 2026); ask the provider for them before you use it: https://raygansms.com/spage/8/%D8%AA%D9%85%D8%A7%D8%B3-%D8%A8%D8%A7-%D9%85%D8%A7
+* LimoSMS (api.limosms.com). Terms: https://limosms.com/rules/ It publishes no separate privacy policy.
+* Asanak (sms.asanak.ir). Terms: https://www.asanak.com/%D9%82%D9%88%D8%A7%D9%86%DB%8C%D9%86-%D9%88-%D9%85%D9%82%D8%B1%D8%B1%D8%A7%D8%AA/ It publishes no separate privacy policy.
+* Payam-resan (api.sms-webservice.com). Used to send text messages when the site owner chose it: it receives the phone number, the text or template values, the sender line and the API key, each time a message is sent. Terms, with the handling of account and identity data: https://www.payam-resan.com/auth/ (public page, no account needed: press the link under the form). It publishes no separate privacy policy.
+* RayganSMS (raygansms.com). Used to send text messages when the site owner chose it: it receives the phone number, the text or template values, the sender line and the API key, each time a message is sent. Terms: https://raygansms.com/login/commitment.aspx It publishes no separate privacy policy.
 * Twilio (api.twilio.com). Terms: https://www.twilio.com/en-us/legal/tos Privacy: https://www.twilio.com/en-us/legal/privacy
 * Vonage (rest.nexmo.com). Terms: https://www.vonage.com/legal/communications-apis/terms-of-use/ Privacy: https://www.vonage.com/legal/privacy-policy/
 * Plivo (api.plivo.com). Terms: https://www.plivo.com/legal/tos/ Privacy: https://www.plivo.com/legal/privacy/
@@ -155,6 +154,11 @@ Submissions, files and the message log are stored in your own database and uploa
 
 == Changelog ==
 
+= 1.0.2 =
+* The page of a submission comes from the form record of Elementor. The title of a post that is not public is never used.
+* The SMS gateway ParsGreen is removed, because it publishes no terms. The custom HTTP gateway can be used instead.
+* Links to the terms of every SMS gateway.
+
 = 1.0.1 =
 * New name and folder. Deactivate version 1.0.0 before you activate this one; settings and submissions are kept.
 * Copies of uploaded files are encrypted. The storage folder is always inside uploads; FNFE_FILES_DIR and the filter fnfe_files_dir are gone.
@@ -167,6 +171,9 @@ Submissions, files and the message log are stored in your own database and uploa
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+The SMS gateway ParsGreen is gone: choose another one, or the custom HTTP gateway, before you update.
 
 = 1.0.1 =
 New folder: deactivate version 1.0.0 first. Your data is kept.

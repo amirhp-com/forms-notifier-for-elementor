@@ -292,7 +292,7 @@ abstract class AbstractRecordSource implements FormSourceInterface {
 
 		$action      = $entry['action'] || in_array( EditorValues::ACTION, EditorValues::actions( $settings ), true );
 		$draft->meta = array_merge(
-			RequestMeta::from_post(),
+			RequestMeta::from_record( $record ),
 			[
 				'via'    => $action ? 'action' : 'auto',
 				'editor' => EditorValues::from_settings( $settings ),

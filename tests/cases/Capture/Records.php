@@ -55,6 +55,16 @@ final class FakeRecord {
 	public function get( $key ) {
 		return $this->data[ $key ] ?? null;
 	}
+
+	/** As Form_Record does it. */
+	public function get_form_meta( $keys = [] ) {
+		$url   = $_POST['referrer'] ?? '';
+		$title = $_POST['referer_title'] ?? '';
+		return array_intersect_key( [
+			'page_url'   => [ 'title' => 'Page URL', 'value' => is_string( $url ) ? esc_url_raw( wp_unslash( $url ) ) : '' ],
+			'page_title' => [ 'title' => 'Page Title', 'value' => is_string( $title ) ? sanitize_text_field( wp_unslash( $title ) ) : '' ],
+		], array_flip( $keys ) );
+	}
 }
 
 /** Stands in for Elementor Pro's Ajax_Handler. */

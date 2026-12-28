@@ -41,7 +41,6 @@ final class SmsModule implements ModuleInterface {
 			'limosms'     => Iran\LimoSms::class,
 			'asanak'      => Iran\Asanak::class,
 			'payamresan'  => Iran\PayamResan::class,
-			'parsgreen'   => Iran\ParsGreen::class,
 			'raygansms'   => Iran\RayganSms::class,
 			'farazlegacy' => Iran\FarazLegacy::class,
 			'twilio'      => International\Twilio::class,
