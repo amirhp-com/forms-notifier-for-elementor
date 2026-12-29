@@ -26,13 +26,13 @@ final class IranProvidersTest extends ProviderTestCase {
 			'secrets'  => [ self::KEY ],
 			'text'     => [ 'سلام & a=b', 'POST', $base . 'sms/send.json', [], [ 'form' => [ 'receptor' => '09120000000', 'message' => 'سلام & a=b', 'sender' => '10000000' ] ], $ok, '8792343' ],
 			'pattern'  => [
-				[ $this->pattern( 'welcome', [ 'Ali Reza', 'x' ] ), 'POST', $base . 'verify/lookup.json', [], [ 'form' => [ 'receptor' => '09120000000', 'template' => 'welcome', 'token' => "Ali\u{200C}Reza", 'token2' => 'x' ] ], $ok, '8792343' ],
+				[ $this->pattern( 'welcome', [ 'Ali Reza', 'x' ] ), 'POST', $base . 'verify/lookup.json', [], [ 'form' => [ 'receptor' => '09120000000', 'template' => 'welcome', 'token' => "Ali-Reza", 'token2' => 'x' ] ], $ok, '8792343' ],
 				[
 					$this->pattern( 'welcome', [ 'token20' => 'one two', 'token' => '12', 'name' => 'a b' ] ),
 					'POST',
 					$base . 'verify/lookup.json',
 					[],
-					[ 'form' => [ 'receptor' => '09120000000', 'template' => 'welcome', 'token20' => 'one two', 'token' => '12', 'token2' => "a\u{200C}b" ] ],
+					[ 'form' => [ 'receptor' => '09120000000', 'template' => 'welcome', 'token20' => 'one two', 'token' => '12', 'token2' => "a-b" ] ],
 					$ok,
 					'8792343',
 				],
@@ -54,8 +54,15 @@ final class IranProvidersTest extends ProviderTestCase {
 		$provider->send( self::IR, $this->message( '', $this->pattern( 'x', [ 'token' => str_repeat( 'a', 150 ), 'token10' => '1 2 3 4 5 6 7 8', 'token3' => "a\n b" ] ) ) );
 		$form = HttpMock::last()['form'];
 		$this->assertSame( 100, strlen( $form['token'] ) );
-		$this->assertSame( "1 2 3 4 5 6\u{200C}7\u{200C}8", $form['token10'] );
-		$this->assertSame( "a\u{200C}b", $form['token3'] );
+		$this->assertSame( "1 2 3 4 5 6-7-8", $form['token10'] );
+		$this->assertSame( "a-b", $form['token3'] );
+
+		// Kavenegar answers 431 to a half-space, so none may be left, typed ones included.
+		HttpMock::expect( 'POST', '~.~', [ 'return' => [ 'status' => 200 ], 'entries' => [ [ 'messageid' => 1 ] ] ] );
+		$provider->send( self::IR, $this->message( '', $this->pattern( 'x', [ 'token' => "کش\u{200C}لس بزرگ\u{200F}", 'token10' => "کش\u{200C}لس بزرگ" ] ) ) );
+		$form = HttpMock::last()['form'];
+		$this->assertSame( 'کش-لس-بزرگ', $form['token'] );
+		$this->assertSame( 'کش لس بزرگ', $form['token10'] );
 	}
 
 	public function test_ippanel(): void {

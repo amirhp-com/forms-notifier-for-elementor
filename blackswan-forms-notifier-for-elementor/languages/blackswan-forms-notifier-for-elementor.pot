@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T21:17:49+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:02:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: blackswan-forms-notifier-for-elementor\n"
 
@@ -2667,7 +2667,7 @@ msgid "Empty uses the default line of the account."
 msgstr ""
 
 #: includes/Channels/Sms/Providers/Iran/Kavenegar.php:54
-msgid "Pattern code is the template name. Variables are token, token2, token3, token10 and token20; other names fill the free places in order. Spaces in token, token2 and token3 become half-spaces, because Kavenegar does not accept spaces there. Values are cut to 100 characters."
+msgid "Pattern code is the template name. Variables are token, token2, token3, token10 and token20; other names fill the free places in order. Spaces in token, token2 and token3 become hyphens, because Kavenegar does not accept spaces there. Values are cut to 100 characters."
 msgstr ""
 
 #: includes/Channels/Sms/Providers/Iran/Kavenegar.php:85

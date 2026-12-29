@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blackswan-forms-notifier-for-elementor\n"
-"POT-Creation-Date: 2026-12-28T21:17:49+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:01:55+00:00\n"
 "PO-Revision-Date: 2026-11-26T07:10:52+00:00\n"
 "Last-Translator: Amirhossein Hosseinpour\n"
 "Language-Team: Persian\n"
@@ -2586,8 +2586,8 @@ msgid "Empty uses the default line of the account."
 msgstr "خالی یعنی استفاده از خط پیش‌فرض حساب."
 
 #: includes/Channels/Sms/Providers/Iran/Kavenegar.php:54
-msgid "Pattern code is the template name. Variables are token, token2, token3, token10 and token20; other names fill the free places in order. Spaces in token, token2 and token3 become half-spaces, because Kavenegar does not accept spaces there. Values are cut to 100 characters."
-msgstr "کد پترن همان نام قالب است. متغیرها token، token2، token3، token10 و token20 هستند و نام‌های دیگر جاهای خالی را به ترتیب پر می‌کنند. فاصله‌ها در token، token2 و token3 به نیم‌فاصله تبدیل می‌شوند، چون کاوه‌نگار در آن‌ها فاصله نمی‌پذیرد. مقدارها تا ۱۰۰ نویسه کوتاه می‌شوند."
+msgid "Pattern code is the template name. Variables are token, token2, token3, token10 and token20; other names fill the free places in order. Spaces in token, token2 and token3 become hyphens, because Kavenegar does not accept spaces there. Values are cut to 100 characters."
+msgstr "کد پترن همان نام قالب است. متغیرها token، token2، token3، token10 و token20 هستند و نام‌های دیگر جاهای خالی را به ترتیب پر می‌کنند. فاصله‌ها در token، token2 و token3 به خط تیره تبدیل می‌شوند، چون کاوه‌نگار در آن‌ها فاصله نمی‌پذیرد. مقدارها تا ۱۰۰ نویسه کوتاه می‌شوند."
 
 #: includes/Channels/Sms/Providers/Iran/Kavenegar.php:85
 msgid "A Kavenegar template needs a value for token."

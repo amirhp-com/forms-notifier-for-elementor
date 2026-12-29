@@ -29,7 +29,7 @@ Only the line `pattern:` followed by one word starts a pattern: "Pattern: your d
 
 | Gateway (id) | Pattern code is | Variables |
 |---|---|---|
-| Kavenegar (`kavenegar`) | Template name | `token`, `token2`, `token3`, `token10`, `token20`; other names fill free places in order. No spaces in token to token3 |
+| Kavenegar (`kavenegar`) | Template name | `token`, `token2`, `token3`, `token10`, `token20`; other names fill free places in order. Kavenegar takes no spaces in token to token3: spaces and half-spaces become hyphens |
 | IPPanel (`ippanel`), FarazSMS (`farazsms`), Mediana (`mediana`), legacy IPPanel (`farazlegacy`) | Pattern code | By the names of the pattern in your panel |
 | MeliPayamak (`melipayamak`) | Body id | In order; `;` is removed from values |
 | SMS.ir (`smsir`) | Template id | By name; values are cut to 25 characters |

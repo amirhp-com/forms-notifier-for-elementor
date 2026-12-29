@@ -51,7 +51,7 @@ final class Kavenegar extends AbstractIranProvider {
 		return [
 			$this->api_key_field(),
 			$this->sender_field( '', __( 'Empty uses the default line of the account.', 'blackswan-forms-notifier-for-elementor' ) ),
-			$this->note( __( 'Pattern code is the template name. Variables are token, token2, token3, token10 and token20; other names fill the free places in order. Spaces in token, token2 and token3 become half-spaces, because Kavenegar does not accept spaces there. Values are cut to 100 characters.', 'blackswan-forms-notifier-for-elementor' ) ),
+			$this->note( __( 'Pattern code is the template name. Variables are token, token2, token3, token10 and token20; other names fill the free places in order. Spaces in token, token2 and token3 become hyphens, because Kavenegar does not accept spaces there. Values are cut to 100 characters.', 'blackswan-forms-notifier-for-elementor' ) ),
 		];
 	}
 
@@ -117,11 +117,12 @@ final class Kavenegar extends AbstractIranProvider {
 			}
 		}
 		foreach ( $out as $slot => $value ) {
-			$words = explode( ' ', mb_substr( $value, 0, 100 ) );
+			// A half-space (U+200C) or another invisible character makes Kavenegar refuse the template (431): it separates words here.
+			$words = (array) preg_split( '/[\s\x{00A0}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}]+/u', mb_substr( $value, 0, 100 ), -1, PREG_SPLIT_NO_EMPTY );
 			$free  = array_slice( $words, 0, ( self::SPACES[ $slot ] ?? 0 ) + 1 );
 			$rest  = array_slice( $words, count( $free ) );
-			// Further words are joined with a half-space (U+200C).
-			$out[ $slot ] = implode( "\u{200C}", array_merge( [ implode( ' ', $free ) ], $rest ) );
+			// Further words are joined with a hyphen.
+			$out[ $slot ] = implode( '-', array_merge( [ implode( ' ', $free ) ], $rest ) );
 		}
 		return $out;
 	}
