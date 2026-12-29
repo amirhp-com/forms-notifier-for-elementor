@@ -4,7 +4,7 @@ Tags: elementor, forms, telegram, sms, notifications
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,11 @@ Submissions, files and the message log are stored in your own database and uploa
 
 == Changelog ==
 
+= 1.1.0 =
+* New: convert a form of Gravity Forms into an Elementor form, from the Forms screen.
+* Channel screens show one section at a time.
+* Kavenegar: patterns with a value of more than one word no longer fail with error 431.
+
 = 1.0.2 =
 * The page of a submission comes from the form record of Elementor. The title of a post that is not public is never used.
 * The SMS gateway ParsGreen is removed, because it publishes no terms. The custom HTTP gateway can be used instead.
@@ -171,6 +176,9 @@ Submissions, files and the message log are stored in your own database and uploa
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Fixes Kavenegar patterns with names of two words and adds a converter for Gravity Forms.
 
 = 1.0.2 =
 The SMS gateway ParsGreen is gone: choose another one, or the custom HTTP gateway, before you update.

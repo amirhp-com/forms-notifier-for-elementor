@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- New: Convert a Gravity form (Forms screen, with Gravity Forms and Elementor Pro active). It makes an Elementor template with the same fields and lists what could not be carried over. The Gravity form and its entries are not changed.
+- Channel screens show one section at a time, chosen in the side menu.
+- Kavenegar: patterns with a value of more than one word failed with error 431. The words are now joined with a hyphen.
+
 ## 1.0.2
 
 - The page address and title of a submission come from the form record of Elementor; the plugin reads no request data for them. A post that is not public (draft, private, password) is ignored: its title could reach an auto-reply before.
