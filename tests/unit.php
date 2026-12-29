@@ -12,7 +12,7 @@ ini_set( 'display_errors', '1' );
 date_default_timezone_set( 'UTC' );
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'FNFE_VERSION', '1.1.1' );
+define( 'FNFE_VERSION', '1.1.2' );
 define( 'FNFE_DB_VERSION', '1' );
 define( 'FNFE_DIR', dirname( __DIR__ ) . '/blackswan-forms-notifier-for-elementor/' );
 define( 'FNFE_URL', 'https://example.com/wp-content/plugins/blackswan-forms-notifier-for-elementor/' );

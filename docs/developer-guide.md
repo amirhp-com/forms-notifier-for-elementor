@@ -1,6 +1,6 @@
 # Developer guide
 
-BlackSwan Forms Notifier for Elementor, version 1.1.1. Author: [Amirhossein Hosseinpour](https://amirhp.com/).
+BlackSwan Forms Notifier for Elementor, version 1.1.2. Author: [Amirhossein Hosseinpour](https://amirhp.com/).
 
 - [How it works](#how-it-works)
 - [PHP functions](#php-functions)

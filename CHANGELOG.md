@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Side panels, such as a message in the log, scroll again when their content is taller than the window.
+
 ## 1.1.1
 
 - Converting a Gravity form leaves out password fields, because Elementor would store and email the password as plain text, and emails with a condition, because Elementor would send them every time. Both are listed after the conversion.

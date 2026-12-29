@@ -4,7 +4,7 @@ Tags: elementor, forms, telegram, sms, notifications
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ Submissions, files and the message log are stored in your own database and uploa
 
 == Changelog ==
 
+= 1.1.2 =
+* Side panels, such as a message in the log, scroll again when their content is taller than the window.
+
 = 1.1.1 =
 * Converting a Gravity form leaves out password fields and emails that had a condition, and says so.
 
@@ -179,6 +182,9 @@ Submissions, files and the message log are stored in your own database and uploa
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Long side panels in the log and submissions can be scrolled again.
 
 = 1.1.1 =
 The Gravity Forms converter no longer copies password fields and conditional emails.
