@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blackswan-forms-notifier-for-elementor\n"
-"POT-Creation-Date: 2026-12-29T09:01:55+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:04:22+00:00\n"
 "PO-Revision-Date: 2026-11-26T07:10:52+00:00\n"
 "Last-Translator: Amirhossein Hosseinpour\n"
 "Language-Team: Persian\n"
@@ -85,7 +85,7 @@ msgstr "پیشخوان"
 #: includes/Elementor/FormAction.php:133 includes/Health/SiteHealth.php:227
 #: includes/Rest/MetaController.php:208 assets/js/admin/screens/alerts.js:47
 #: assets/js/admin/screens/bots.js:37 assets/js/admin/screens/channel.js:50
-#: assets/js/admin/screens/channel.js:186
+#: assets/js/admin/screens/channel.js:211
 #: assets/js/admin/screens/channels.js:64
 #: assets/js/admin/screens/channels.js:86 assets/js/admin/screens/digest.js:17
 #: assets/js/admin/screens/form.js:12 assets/js/admin/screens/form.js:128
@@ -893,7 +893,7 @@ msgid "This site asks the messenger every minute. Works behind a firewall."
 msgstr "این سایت هر دقیقه از پیام‌رسان می‌پرسد. پشت فایروال هم کار می‌کند."
 
 #: includes/Channels/Bot/AbstractUpdatesChannel.php:105
-#: assets/js/admin/fields.js:448
+#: assets/js/admin/fields.js:458
 msgid "Off"
 msgstr "خاموش"
 
@@ -958,7 +958,7 @@ msgstr "برای دیدن آن، فرد در گفت‌وگوی خصوصی ‎/id
 
 #: includes/Channels/Bot/AbstractUpdatesChannel.php:182
 #: includes/Channels/Webhook/WebhookChannel.php:70
-#: includes/Template/Engine.php:170 assets/js/admin/fields.js:314
+#: includes/Template/Engine.php:170 assets/js/admin/fields.js:324
 #: assets/js/admin/screens/bots.js:74 assets/js/admin/screens/form.js:365
 #: assets/js/admin/widgets/receivers.js:78 assets/js/admin/widgets/rules.js:136
 msgid "Name"
@@ -3510,7 +3510,7 @@ msgstr "وضعیت ناشناخته است. یکی از این‌ها را به 
 msgid "Every minute (Forms Notifier)"
 msgstr "هر دقیقه (اطلاع‌رسان فرم)"
 
-#: includes/Core/FieldSanitizer.php:39 assets/js/admin/fields.js:717
+#: includes/Core/FieldSanitizer.php:39 assets/js/admin/fields.js:729
 #: assets/js/admin/widgets/buttons.js:276
 msgid "This field is required."
 msgstr "پر کردن این فیلد الزامی است."
@@ -4814,8 +4814,8 @@ msgid "Notification messages"
 msgstr "پیام‌های اعلان"
 
 #: includes/Privacy/Privacy.php:351 includes/Rest/MessagesController.php:432
-#: assets/js/admin/screens/channel.js:175
-#: assets/js/admin/screens/channel.js:186 assets/js/admin/screens/form.js:134
+#: assets/js/admin/screens/channel.js:199
+#: assets/js/admin/screens/channel.js:211 assets/js/admin/screens/form.js:134
 #: assets/js/admin/screens/log.js:213
 msgid "Channel"
 msgstr "کانال ارسال"
@@ -4910,7 +4910,7 @@ msgstr "این درگاه وضعیتش را گزارش نمی‌دهد."
 msgid "This gateway cannot send a test."
 msgstr "این درگاه نمی‌تواند پیام آزمایشی بفرستد."
 
-#: includes/Rest/Controller.php:291 assets/js/admin/fields.js:415
+#: includes/Rest/Controller.php:291 assets/js/admin/fields.js:425
 #: assets/js/admin/widgets/rules.js:66
 msgid ", "
 msgstr "، "
@@ -5914,7 +5914,7 @@ msgstr "کپی"
 msgid "Copied"
 msgstr "کپی شد"
 
-#: assets/js/admin/components.js:298 assets/js/admin/screens/channel.js:164
+#: assets/js/admin/components.js:298 assets/js/admin/screens/channel.js:188
 msgid "Default"
 msgstr "پیش‌فرض"
 
@@ -5997,7 +5997,7 @@ msgstr "دوباره امتحان کنید"
 msgid "Close"
 msgstr "بستن"
 
-#: assets/js/admin/components.js:660 assets/js/admin/fields.js:379
+#: assets/js/admin/components.js:660 assets/js/admin/fields.js:389
 #: assets/js/admin/screens/bots.js:76 assets/js/admin/screens/log.js:163
 #: assets/js/admin/widgets/buttons.js:310
 msgid "Cancel"
@@ -6017,7 +6017,7 @@ msgstr "انتقال به قبل"
 
 #. translators: %s: name of the item
 #. translators: %s: name of the receiver
-#: assets/js/admin/components.js:852 assets/js/admin/fields.js:295
+#: assets/js/admin/components.js:852 assets/js/admin/fields.js:305
 #: assets/js/admin/widgets/receivers.js:122
 msgid "Remove %s"
 msgstr "حذف %s"
@@ -6109,112 +6109,112 @@ msgstr "انتقال به بالا"
 msgid "Move down"
 msgstr "انتقال به پایین"
 
-#: assets/js/admin/fields.js:216 assets/js/admin/widgets/rules.js:95
+#: assets/js/admin/fields.js:226 assets/js/admin/widgets/rules.js:95
 msgid "Choose…"
 msgstr "انتخاب کنید…"
 
-#: assets/js/admin/fields.js:257
+#: assets/js/admin/fields.js:267
 msgid "Add…"
 msgstr "افزودن…"
 
-#: assets/js/admin/fields.js:280
+#: assets/js/admin/fields.js:290
 msgid "Type and press Enter"
 msgstr "بنویسید و Enter را بزنید"
 
-#: assets/js/admin/fields.js:318 assets/js/admin/widgets/rules.js:109
+#: assets/js/admin/fields.js:328 assets/js/admin/widgets/rules.js:109
 #: assets/js/admin/widgets/rules.js:112
 msgid "Value"
 msgstr "مقدار"
 
-#: assets/js/admin/fields.js:322 assets/js/admin/fields.js:356
-#: assets/js/admin/fields.js:360 assets/js/admin/fields.js:461
-#: assets/js/admin/fields.js:465 assets/js/admin/screens/bots.js:133
+#: assets/js/admin/fields.js:332 assets/js/admin/fields.js:366
+#: assets/js/admin/fields.js:370 assets/js/admin/fields.js:471
+#: assets/js/admin/fields.js:475 assets/js/admin/screens/bots.js:133
 #: assets/js/admin/screens/bots.js:213 assets/js/admin/screens/forms.js:104
 #: assets/js/admin/widgets/buttons.js:305 assets/js/admin/widgets/rules.js:194
 msgid "Remove"
 msgstr "حذف"
 
-#: assets/js/admin/fields.js:333
+#: assets/js/admin/fields.js:343
 msgid "Add a row"
 msgstr "افزودن ردیف"
 
-#: assets/js/admin/fields.js:347
+#: assets/js/admin/fields.js:357
 msgid "Set in wp-config.php"
 msgstr "تنظیم‌شده در wp-config.php"
 
-#: assets/js/admin/fields.js:355 assets/js/admin/screens/form.js:173
+#: assets/js/admin/fields.js:365 assets/js/admin/screens/form.js:173
 msgid "Change"
 msgstr "تغییر"
 
 #. translators: %s: name of the secret, for example "Bot token"
 #. translators: %s: name of a person
-#: assets/js/admin/fields.js:358 assets/js/admin/screens/bots.js:133
+#: assets/js/admin/fields.js:368 assets/js/admin/screens/bots.js:133
 msgid "Remove %s?"
 msgstr "%s حذف شود؟"
 
-#: assets/js/admin/fields.js:359
+#: assets/js/admin/fields.js:369
 msgid "The stored value is deleted when you save."
 msgstr "مقدار ذخیره‌شده هنگام ذخیره پاک می‌شود."
 
-#: assets/js/admin/fields.js:365
+#: assets/js/admin/fields.js:375
 msgid "Will be removed when you save"
 msgstr "هنگام ذخیره حذف می‌شود"
 
-#: assets/js/admin/fields.js:365 assets/js/admin/widgets/buttons.js:127
+#: assets/js/admin/fields.js:375 assets/js/admin/widgets/buttons.js:127
 #: assets/js/admin/widgets/receivers.js:127 assets/js/miniapp/app.js:1174
 msgid "Undo"
 msgstr "بازگردانی"
 
-#: assets/js/admin/fields.js:375
+#: assets/js/admin/fields.js:385
 msgid "Show or hide"
 msgstr "نمایش یا پنهان کردن"
 
 #. translators: %s: position of the item
-#: assets/js/admin/fields.js:418
+#: assets/js/admin/fields.js:428
 msgid "Item %s"
 msgstr "مورد %s"
 
-#: assets/js/admin/fields.js:455
+#: assets/js/admin/fields.js:465
 msgid "Duplicate"
 msgstr "تکثیر"
 
 #. translators: %s: name of the item
 #. translators: %s: form name
-#: assets/js/admin/fields.js:463 assets/js/admin/screens/forms.js:104
+#: assets/js/admin/fields.js:473 assets/js/admin/screens/forms.js:104
 msgid "Remove \"%s\"?"
 msgstr "«%s» حذف شود؟"
 
-#: assets/js/admin/fields.js:464
+#: assets/js/admin/fields.js:474
 msgid "It is deleted when you save."
 msgstr "هنگام ذخیره حذف می‌شود."
 
-#: assets/js/admin/fields.js:477
+#: assets/js/admin/fields.js:487
 msgid "Nothing added yet."
 msgstr "هنوز چیزی اضافه نشده است."
 
-#: assets/js/admin/fields.js:484 assets/js/admin/widgets/receivers.js:199
+#: assets/js/admin/fields.js:494 assets/js/admin/widgets/receivers.js:199
 #: assets/js/admin/widgets/receivers.js:260
 msgid "Add"
 msgstr "افزودن"
 
-#: assets/js/admin/fields.js:553
+#: assets/js/admin/fields.js:563
 msgid "Checking…"
 msgstr "در حال بررسی…"
 
-#: assets/js/admin/fields.js:562
+#: assets/js/admin/fields.js:572
 msgid "Check again"
 msgstr "بررسی دوباره"
 
-#: assets/js/admin/fields.js:600
+#: assets/js/admin/fields.js:610
 msgid "Required"
 msgstr "الزامی"
 
-#: assets/js/admin/fields.js:816
+#: assets/js/admin/fields.js:828
 msgid "Settings saved."
 msgstr "تنظیمات ذخیره شد."
 
 #. translators: %s: number of fields
-#: assets/js/admin/fields.js:840
+#: assets/js/admin/fields.js:852
 msgid "%s field was not saved"
 msgid_plural "%s fields were not saved"
 msgstr[0] "%s فیلد ذخیره نشد"
@@ -6499,13 +6499,13 @@ msgstr "نشانی مینی‌اپ"
 msgid "There is no such bot"
 msgstr "چنین رباتی وجود ندارد"
 
-#: assets/js/admin/screens/bots.js:302 assets/js/admin/screens/channel.js:187
+#: assets/js/admin/screens/bots.js:302 assets/js/admin/screens/channel.js:212
 #: assets/js/admin/screens/log.js:147
 msgid "All channels"
 msgstr "همه کانال‌ها"
 
-#: assets/js/admin/screens/channel.js:15 assets/js/admin/screens/form.js:403
-#: assets/js/miniapp/app.js:1465
+#: assets/js/admin/screens/channel.js:15 assets/js/admin/screens/channel.js:131
+#: assets/js/admin/screens/form.js:403 assets/js/miniapp/app.js:1465
 msgid "Sections"
 msgstr "بخش‌ها"
 
@@ -6548,43 +6548,40 @@ msgstr "ارسال آزمایشی از طریق %s"
 msgid "Uses the values on the screen, also the ones you have not saved."
 msgstr "از مقدارهای روی صفحه استفاده می‌کند، حتی آن‌هایی که هنوز ذخیره نکرده‌اید."
 
-#: assets/js/admin/screens/channel.js:128
-msgid "On this page"
-msgstr "در این صفحه"
-
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "In use"
 msgstr "در حال استفاده"
 
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Account set"
 msgstr "حساب تنظیم شده"
 
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Account missing"
 msgstr "حساب تنظیم نشده"
 
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Patterns"
 msgstr "پترن‌ها"
 
-#: assets/js/admin/screens/channel.js:171
+#: assets/js/admin/screens/channel.js:195
+#: assets/js/admin/screens/channel.js:246
 msgid "What an endpoint receives"
 msgstr "آنچه مقصد دریافت می‌کند"
 
-#: assets/js/admin/screens/channel.js:171
+#: assets/js/admin/screens/channel.js:195
 msgid "Standard JSON body."
 msgstr "بدنه JSON استاندارد."
 
-#: assets/js/admin/screens/channel.js:187
+#: assets/js/admin/screens/channel.js:212
 msgid "This channel does not exist"
 msgstr "این کانال وجود ندارد"
 
-#: assets/js/admin/screens/channel.js:187
+#: assets/js/admin/screens/channel.js:212
 msgid "The plugin that added it may be inactive."
 msgstr "ممکن است افزونه‌ای که آن را اضافه کرده غیرفعال باشد."
 
-#: assets/js/admin/screens/channel.js:197
+#: assets/js/admin/screens/channel.js:222
 msgid "Not ready to send"
 msgstr "آماده ارسال نیست"
 

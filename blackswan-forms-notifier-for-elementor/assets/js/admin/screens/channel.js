@@ -109,37 +109,61 @@
 		} );
 	}
 
-	/** Side outline that follows the scroll position. */
-	ui.outline = ( items ) => {
+	/** Section that was open last, per channel. */
+	const opened = {};
+
+	/**
+	 * Side navigation of a form: only the chosen section is on the screen, the others keep their unsaved values.
+	 * items: { id, title, el }; current: id to open; onSelect( id ).
+	 */
+	ui.sections = ( items, current, onSelect ) => {
+		const usable = ( item ) => ! item.el.hidden && Boolean( item.title );
 		const links = items.map( ( item ) => h( 'a', { href: '#' + item.id, dataset: { id: item.id }, onClick( event ) {
 			event.preventDefault();
 			event.stopPropagation();
-			item.el.scrollIntoView( { behavior: window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'auto' : 'smooth', block: 'start' } );
-			const fold = item.el.querySelector( '.fnfe-fold--card' );
-			if ( fold ) {
-				fold.open();
-			}
-			const target = item.el.querySelector( 'h2,button' );
-			if ( target ) {
-				target.setAttribute( 'tabindex', target.tagName === 'H2' ? '-1' : '0' );
-				target.focus( { preventScroll: true } );
+			current = item.id;
+			update();
+			onSelect( item.id );
+			if ( item.el.getBoundingClientRect().top < 0 ) {
+				window.scrollTo( 0, 0 );
 			}
 		} }, item.title ) );
-		const el = h( 'nav', { class: 'fnfe-outline', 'aria-label': __( 'On this page', 'blackswan-forms-notifier-for-elementor' ) }, links );
-		const spy = () => {
-			let active = null;
+		const el = h( 'nav', { class: 'fnfe-subnav', 'aria-label': __( 'Sections', 'blackswan-forms-notifier-for-elementor' ) }, links );
+		let shown = null;
+		function update() {
+			// A condition of the form may have taken the open section away.
+			const active = items.find( ( item ) => item.id === current && usable( item ) ) || items.find( usable );
 			items.forEach( ( item, i ) => {
-				links[ i ].hidden = item.el.hidden || ! item.title;
-				if ( ! item.el.hidden && item.el.getBoundingClientRect().top < 180 ) {
-					active = i;
+				const on = item === active;
+				links[ i ].hidden = ! usable( item );
+				item.el.classList.toggle( 'is-closed', ! on );
+				if ( on ) {
+					links[ i ].setAttribute( 'aria-current', 'true' );
+					if ( el.scrollWidth > el.clientWidth ) {
+						// On a phone the sections are one row that scrolls sideways.
+						links[ i ].scrollIntoView( { block: 'nearest', inline: 'center' } );
+					}
+					const fold = item.el.querySelector( '.fnfe-fold--card' );
+					if ( fold && fold.open && item !== shown ) {
+						fold.open();
+					}
+				} else {
+					links[ i ].removeAttribute( 'aria-current' );
 				}
 			} );
-			links.forEach( ( link, i ) => ( i === ( active === null ? 0 : active ) ? link.setAttribute( 'aria-current', 'true' ) : link.removeAttribute( 'aria-current' ) ) );
+			shown = active;
+		}
+		update();
+		el.update = update;
+		/** Open the section that holds a node. */
+		el.reveal = ( node ) => {
+			const item = items.find( ( one ) => one.el.contains( node ) );
+			if ( item ) {
+				current = item.id;
+				update();
+				onSelect( item.id );
+			}
 		};
-		window.addEventListener( 'scroll', spy, { passive: true } );
-		spy();
-		el.spy = spy;
-		el.destroy = () => window.removeEventListener( 'scroll', spy );
 		return el;
 	};
 
@@ -177,7 +201,8 @@
 		render( container, params, shell ) {
 			const id = params.id;
 			let panel = null;
-			let outline = null;
+			let nav = null;
+			const extra = [];
 			let alive = true;
 			let providers = [];
 			const slot = h( 'div', { class: 'fnfe-gatewayslot' } );
@@ -216,7 +241,11 @@
 						onAction: ( action ) => ( action.id === 'connect' ? ui.refreshChannels() : null ),
 						onDraw: place,
 					} );
-					mount( body, h( 'div', { class: 'fnfe-split' }, h( 'div', { class: 'fnfe-split__side' } ), h( 'div', { class: 'fnfe-split__main' }, problems, panel.el, id === 'webhook' ? payloadCard() : null ) ) );
+					extra.length = 0;
+					if ( id === 'webhook' ) {
+						extra.push( { id: 'fnfe-s-payload', title: __( 'What an endpoint receives', 'blackswan-forms-notifier-for-elementor' ), el: payloadCard() } );
+					}
+					mount( body, h( 'div', { class: 'fnfe-split' }, h( 'div', { class: 'fnfe-split__side' } ), h( 'div', { class: 'fnfe-split__main' }, problems, panel.el, extra.map( ( item ) => item.el ) ) ) );
 					drawProblems();
 					place();
 					ui.channelHeader( shell, id, panel );
@@ -229,17 +258,17 @@
 				}, ( error ) => alive && mount( body, ui.ErrorState( error, load ) ) );
 			}
 
-			/** Outline and gateway cards follow every redraw of the form. */
+			/** Navigation and gateway cards follow every redraw of the form. */
 			function place() {
 				const side = body.querySelector( '.fnfe-split__side' );
 				if ( ! panel || ! side ) {
 					return;
 				}
-				if ( outline ) {
-					outline.destroy();
-				}
-				outline = ui.outline( panel.sections );
-				mount( side, outline );
+				nav = ui.sections( panel.sections.concat( extra ), opened[ id ], ( section ) => {
+					opened[ id ] = section;
+				} );
+				mount( side, nav );
+				nav.update();
 				const section = panel.el.querySelector( '#fnfe-s-' + id + '_providers .fnfe-grid' );
 				if ( section && providers.length ) {
 					mount( slot, gateways( id, panel, providers ) );
@@ -254,9 +283,10 @@
 						drawProblems();
 					}
 				} ),
+				bus.on( 'reveal', ( info ) => nav && nav.reveal( info.el ) ),
 				bus.on( 'draft', ( info ) => {
-					if ( outline ) {
-						outline.spy();
+					if ( nav ) {
+						nav.update();
 					}
 					if ( panel && providers.length && info && /provider|fallbacks|routes/.test( info.key || '' ) ) {
 						mount( slot, gateways( id, panel, providers ) );
@@ -267,9 +297,6 @@
 			return () => {
 				alive = false;
 				offs.forEach( ( off ) => off() );
-				if ( outline ) {
-					outline.destroy();
-				}
 			};
 		},
 	} );

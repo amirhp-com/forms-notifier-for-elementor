@@ -623,14 +623,12 @@ html.fnfe-locked {
 	margin-bottom: 0;
 }
 
-.fnfe-root .fnfe-subnav,
-.fnfe-root .fnfe-outline {
+.fnfe-root .fnfe-subnav {
 	display: grid;
 	gap: 2px;
 }
 
-.fnfe-root .fnfe-subnav a,
-.fnfe-root .fnfe-outline a {
+.fnfe-root .fnfe-subnav a {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -642,19 +640,8 @@ html.fnfe-locked {
 	line-height: 1.4;
 }
 
-.fnfe-root .fnfe-outline a {
-	min-height: 34px;
-	border-radius: 0;
-	border-inline-start: 2px solid var(--fnfe-line);
-	font-weight: 400;
-}
-
 .fnfe-root .fnfe-subnav a:hover {
 	background: var(--fnfe-surface-3);
-	color: var(--fnfe-ink);
-}
-
-.fnfe-root .fnfe-outline a:hover {
 	color: var(--fnfe-ink);
 }
 
@@ -668,10 +655,9 @@ html.fnfe-locked {
 	color: var(--fnfe-accent);
 }
 
-.fnfe-root .fnfe-outline a[aria-current] {
-	border-inline-start-color: var(--fnfe-accent);
-	color: var(--fnfe-ink);
-	font-weight: 600;
+/* One section of a form at a time. */
+.fnfe-root .is-closed {
+	display: none;
 }
 
 .fnfe-root .fnfe-subnav hr {
@@ -4365,10 +4351,6 @@ td .fnfe-rowactions {
 	.fnfe-root .fnfe-subnav a {
 		flex: none;
 		white-space: nowrap;
-	}
-
-	.fnfe-split__side:has(> .fnfe-outline) {
-		display: none;
 	}
 
 	.fnfe-root .fnfe-subnav hr {

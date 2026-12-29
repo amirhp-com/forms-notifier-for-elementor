@@ -145,6 +145,16 @@
 		};
 		area.addEventListener( 'input', fit );
 		window.setTimeout( fit );
+		if ( 'IntersectionObserver' in window ) {
+			// In a section that opens later the text can be measured only then.
+			const observer = new IntersectionObserver( ( entries ) => {
+				if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
+					observer.disconnect();
+					fit();
+				}
+			} );
+			observer.observe( area );
+		}
 		return area;
 	}
 
@@ -687,6 +697,8 @@
 				}
 			} );
 			if ( first ) {
+				// A screen may show one section at a time.
+				window.fnfe.bus.emit( 'reveal', { el: first } );
 				const fold = first.closest( '.fnfe-fold' );
 				if ( fold && fold.open ) {
 					fold.open();

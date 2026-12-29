@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T09:02:20+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:04:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: blackswan-forms-notifier-for-elementor\n"
 
@@ -98,7 +98,7 @@ msgstr ""
 #: assets/js/admin/screens/alerts.js:47
 #: assets/js/admin/screens/bots.js:37
 #: assets/js/admin/screens/channel.js:50
-#: assets/js/admin/screens/channel.js:186
+#: assets/js/admin/screens/channel.js:211
 #: assets/js/admin/screens/channels.js:64
 #: assets/js/admin/screens/channels.js:86
 #: assets/js/admin/screens/digest.js:17
@@ -950,7 +950,7 @@ msgid "This site asks the messenger every minute. Works behind a firewall."
 msgstr ""
 
 #: includes/Channels/Bot/AbstractUpdatesChannel.php:105
-#: assets/js/admin/fields.js:448
+#: assets/js/admin/fields.js:458
 msgid "Off"
 msgstr ""
 
@@ -1018,7 +1018,7 @@ msgstr ""
 #: includes/Channels/Bot/AbstractUpdatesChannel.php:182
 #: includes/Channels/Webhook/WebhookChannel.php:70
 #: includes/Template/Engine.php:170
-#: assets/js/admin/fields.js:314
+#: assets/js/admin/fields.js:324
 #: assets/js/admin/screens/bots.js:74
 #: assets/js/admin/screens/form.js:365
 #: assets/js/admin/widgets/receivers.js:78
@@ -3602,7 +3602,7 @@ msgid "Every minute (Forms Notifier)"
 msgstr ""
 
 #: includes/Core/FieldSanitizer.php:39
-#: assets/js/admin/fields.js:717
+#: assets/js/admin/fields.js:729
 #: assets/js/admin/widgets/buttons.js:276
 msgid "This field is required."
 msgstr ""
@@ -4957,8 +4957,8 @@ msgstr ""
 
 #: includes/Privacy/Privacy.php:351
 #: includes/Rest/MessagesController.php:432
-#: assets/js/admin/screens/channel.js:175
-#: assets/js/admin/screens/channel.js:186
+#: assets/js/admin/screens/channel.js:199
+#: assets/js/admin/screens/channel.js:211
 #: assets/js/admin/screens/form.js:134
 #: assets/js/admin/screens/log.js:213
 msgid "Channel"
@@ -5057,7 +5057,7 @@ msgid "This gateway cannot send a test."
 msgstr ""
 
 #: includes/Rest/Controller.php:291
-#: assets/js/admin/fields.js:415
+#: assets/js/admin/fields.js:425
 #: assets/js/admin/widgets/rules.js:66
 msgid ", "
 msgstr ""
@@ -6100,7 +6100,7 @@ msgid "Copied"
 msgstr ""
 
 #: assets/js/admin/components.js:298
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Default"
 msgstr ""
 
@@ -6196,7 +6196,7 @@ msgid "Close"
 msgstr ""
 
 #: assets/js/admin/components.js:660
-#: assets/js/admin/fields.js:379
+#: assets/js/admin/fields.js:389
 #: assets/js/admin/screens/bots.js:76
 #: assets/js/admin/screens/log.js:163
 #: assets/js/admin/widgets/buttons.js:310
@@ -6218,7 +6218,7 @@ msgstr ""
 #. translators: %s: name of the item
 #. translators: %s: name of the receiver
 #: assets/js/admin/components.js:852
-#: assets/js/admin/fields.js:295
+#: assets/js/admin/fields.js:305
 #: assets/js/admin/widgets/receivers.js:122
 #, js-format
 msgid "Remove %s"
@@ -6318,30 +6318,30 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
-#: assets/js/admin/fields.js:216
+#: assets/js/admin/fields.js:226
 #: assets/js/admin/widgets/rules.js:95
 msgid "Choose…"
 msgstr ""
 
-#: assets/js/admin/fields.js:257
+#: assets/js/admin/fields.js:267
 msgid "Add…"
 msgstr ""
 
-#: assets/js/admin/fields.js:280
+#: assets/js/admin/fields.js:290
 msgid "Type and press Enter"
 msgstr ""
 
-#: assets/js/admin/fields.js:318
+#: assets/js/admin/fields.js:328
 #: assets/js/admin/widgets/rules.js:109
 #: assets/js/admin/widgets/rules.js:112
 msgid "Value"
 msgstr ""
 
-#: assets/js/admin/fields.js:322
-#: assets/js/admin/fields.js:356
-#: assets/js/admin/fields.js:360
-#: assets/js/admin/fields.js:461
-#: assets/js/admin/fields.js:465
+#: assets/js/admin/fields.js:332
+#: assets/js/admin/fields.js:366
+#: assets/js/admin/fields.js:370
+#: assets/js/admin/fields.js:471
+#: assets/js/admin/fields.js:475
 #: assets/js/admin/screens/bots.js:133
 #: assets/js/admin/screens/bots.js:213
 #: assets/js/admin/screens/forms.js:104
@@ -6350,96 +6350,96 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: assets/js/admin/fields.js:333
+#: assets/js/admin/fields.js:343
 msgid "Add a row"
 msgstr ""
 
-#: assets/js/admin/fields.js:347
+#: assets/js/admin/fields.js:357
 msgid "Set in wp-config.php"
 msgstr ""
 
-#: assets/js/admin/fields.js:355
+#: assets/js/admin/fields.js:365
 #: assets/js/admin/screens/form.js:173
 msgid "Change"
 msgstr ""
 
 #. translators: %s: name of the secret, for example "Bot token"
 #. translators: %s: name of a person
-#: assets/js/admin/fields.js:358
+#: assets/js/admin/fields.js:368
 #: assets/js/admin/screens/bots.js:133
 #, js-format
 msgid "Remove %s?"
 msgstr ""
 
-#: assets/js/admin/fields.js:359
+#: assets/js/admin/fields.js:369
 msgid "The stored value is deleted when you save."
 msgstr ""
 
-#: assets/js/admin/fields.js:365
+#: assets/js/admin/fields.js:375
 msgid "Will be removed when you save"
 msgstr ""
 
-#: assets/js/admin/fields.js:365
+#: assets/js/admin/fields.js:375
 #: assets/js/admin/widgets/buttons.js:127
 #: assets/js/admin/widgets/receivers.js:127
 #: assets/js/miniapp/app.js:1174
 msgid "Undo"
 msgstr ""
 
-#: assets/js/admin/fields.js:375
+#: assets/js/admin/fields.js:385
 msgid "Show or hide"
 msgstr ""
 
 #. translators: %s: position of the item
-#: assets/js/admin/fields.js:418
+#: assets/js/admin/fields.js:428
 #, js-format
 msgid "Item %s"
 msgstr ""
 
-#: assets/js/admin/fields.js:455
+#: assets/js/admin/fields.js:465
 msgid "Duplicate"
 msgstr ""
 
 #. translators: %s: name of the item
 #. translators: %s: form name
-#: assets/js/admin/fields.js:463
+#: assets/js/admin/fields.js:473
 #: assets/js/admin/screens/forms.js:104
 #, js-format
 msgid "Remove \"%s\"?"
 msgstr ""
 
-#: assets/js/admin/fields.js:464
+#: assets/js/admin/fields.js:474
 msgid "It is deleted when you save."
 msgstr ""
 
-#: assets/js/admin/fields.js:477
+#: assets/js/admin/fields.js:487
 msgid "Nothing added yet."
 msgstr ""
 
-#: assets/js/admin/fields.js:484
+#: assets/js/admin/fields.js:494
 #: assets/js/admin/widgets/receivers.js:199
 #: assets/js/admin/widgets/receivers.js:260
 msgid "Add"
 msgstr ""
 
-#: assets/js/admin/fields.js:553
+#: assets/js/admin/fields.js:563
 msgid "Checking…"
 msgstr ""
 
-#: assets/js/admin/fields.js:562
+#: assets/js/admin/fields.js:572
 msgid "Check again"
 msgstr ""
 
-#: assets/js/admin/fields.js:600
+#: assets/js/admin/fields.js:610
 msgid "Required"
 msgstr ""
 
-#: assets/js/admin/fields.js:816
+#: assets/js/admin/fields.js:828
 msgid "Settings saved."
 msgstr ""
 
 #. translators: %s: number of fields
-#: assets/js/admin/fields.js:840
+#: assets/js/admin/fields.js:852
 #, js-format
 msgid "%s field was not saved"
 msgid_plural "%s fields were not saved"
@@ -6746,12 +6746,13 @@ msgid "There is no such bot"
 msgstr ""
 
 #: assets/js/admin/screens/bots.js:302
-#: assets/js/admin/screens/channel.js:187
+#: assets/js/admin/screens/channel.js:212
 #: assets/js/admin/screens/log.js:147
 msgid "All channels"
 msgstr ""
 
 #: assets/js/admin/screens/channel.js:15
+#: assets/js/admin/screens/channel.js:131
 #: assets/js/admin/screens/form.js:403
 #: assets/js/miniapp/app.js:1465
 msgid "Sections"
@@ -6800,43 +6801,40 @@ msgstr ""
 msgid "Uses the values on the screen, also the ones you have not saved."
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:128
-msgid "On this page"
-msgstr ""
-
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "In use"
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Account set"
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Account missing"
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:164
+#: assets/js/admin/screens/channel.js:188
 msgid "Patterns"
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:171
+#: assets/js/admin/screens/channel.js:195
+#: assets/js/admin/screens/channel.js:246
 msgid "What an endpoint receives"
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:171
+#: assets/js/admin/screens/channel.js:195
 msgid "Standard JSON body."
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:187
+#: assets/js/admin/screens/channel.js:212
 msgid "This channel does not exist"
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:187
+#: assets/js/admin/screens/channel.js:212
 msgid "The plugin that added it may be inactive."
 msgstr ""
 
-#: assets/js/admin/screens/channel.js:197
+#: assets/js/admin/screens/channel.js:222
 msgid "Not ready to send"
 msgstr ""
 
