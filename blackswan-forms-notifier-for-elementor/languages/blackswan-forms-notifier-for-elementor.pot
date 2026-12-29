@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.1.0\n"
+"Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blackswan-forms-notifier-for-elementor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T09:10:40+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:13:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: blackswan-forms-notifier-for-elementor\n"
 
@@ -4392,72 +4392,76 @@ msgstr ""
 msgid "Send the files and links"
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:89
+#: includes/Elementor/GravityConverter.php:88
 #: includes/Rest/AppController.php:253
 msgid "This form does not exist any more."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:93
+#: includes/Elementor/GravityConverter.php:92
 msgid "This form has no field that Elementor knows."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:134
+#: includes/Elementor/GravityConverter.php:133
 msgid "Elementor did not save the template."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:190
+#: includes/Elementor/GravityConverter.php:189
 msgid "Captcha is not copied. Add the reCAPTCHA field of Elementor if you need it."
 msgstr ""
 
 #: includes/Elementor/GravityConverter.php:194
-msgid "Visitors never saw this field, so it is left out."
+msgid "Password fields are left out: Elementor would store and email the password as plain text."
 msgstr ""
 
 #: includes/Elementor/GravityConverter.php:198
+msgid "Visitors never saw this field, so it is left out."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:202
 msgid "Elementor has no conditional logic: this field is always shown."
 msgstr ""
 
 #. translators: %s: field type of Gravity Forms
-#: includes/Elementor/GravityConverter.php:205
+#: includes/Elementor/GravityConverter.php:209
 #, php-format
 msgid "Elementor has no field like \"%s\", so it is left out."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:218
+#: includes/Elementor/GravityConverter.php:222
 msgid "Elementor fields have no help text. Add it to the label or the placeholder."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:339
+#: includes/Elementor/GravityConverter.php:343
 msgid "The choice \"Other\" with its own text is not copied."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:343
+#: includes/Elementor/GravityConverter.php:347
 msgid "Elementor cannot make checkboxes required."
 msgstr ""
 
 #. translators: %s: default value with a merge tag of Gravity Forms
-#: includes/Elementor/GravityConverter.php:367
+#: includes/Elementor/GravityConverter.php:371
 #, php-format
 msgid "The default value %s has no counterpart. Choose a dynamic tag in Elementor."
 msgstr ""
 
-#: includes/Elementor/GravityConverter.php:390
+#: includes/Elementor/GravityConverter.php:394
 msgid "Only the default confirmation is copied."
 msgstr ""
 
 #. translators: %s: name of a notification
-#: includes/Elementor/GravityConverter.php:426
+#: includes/Elementor/GravityConverter.php:429
+#, php-format
+msgid "The email \"%s\" has a condition, so it is not copied: Elementor would send it every time."
+msgstr ""
+
+#. translators: %s: name of a notification
+#: includes/Elementor/GravityConverter.php:436
 #, php-format
 msgid "The email \"%s\" is not copied."
 msgstr ""
 
-#. translators: %s: name of a notification
-#: includes/Elementor/GravityConverter.php:431
-#, php-format
-msgid "The email \"%s\" had a condition and is now sent every time."
-msgstr ""
-
-#: includes/Elementor/GravityConverter.php:469
+#: includes/Elementor/GravityConverter.php:475
 msgid "Send"
 msgstr ""
 

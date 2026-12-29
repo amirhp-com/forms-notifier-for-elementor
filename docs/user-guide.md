@@ -33,7 +33,7 @@ By default every form notifies (Settings, General, **Forms**: all). Choose **sel
 
 ### Convert a Gravity form
 
-When Gravity Forms and Elementor Pro are both active, the Forms screen has the button **Convert a Gravity form**. It makes a new template in the Elementor library with the same fields, options, widths, button, confirmation and the first two emails. Insert that template into the page that showed the Gravity form.
+When Gravity Forms and Elementor Pro are both active, the Forms screen has the button **Convert a Gravity form**. It makes a new template in the Elementor library with the same fields, options, widths, button, confirmation and the first two emails without a condition. Password fields are left out. Insert that template into the page that showed the Gravity form.
 
 The Gravity form, its entries and your pages are not changed, and old entries are not copied. Afterwards the dialog lists what needs a look: Elementor has no conditional logic, no help texts, and no product, list, signature or captcha counterpart.
 

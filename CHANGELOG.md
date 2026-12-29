@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Converting a Gravity form leaves out password fields, because Elementor would store and email the password as plain text, and emails with a condition, because Elementor would send them every time. Both are listed after the conversion.
+
 ## 1.1.0
 
 - New: Convert a Gravity form (Forms screen, with Gravity Forms and Elementor Pro active). It makes an Elementor template with the same fields and lists what could not be carried over. The Gravity form and its entries are not changed.

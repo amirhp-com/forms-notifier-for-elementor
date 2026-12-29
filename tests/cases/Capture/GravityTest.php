@@ -105,6 +105,16 @@ final class GravityTest extends TestCase {
 		$this->assertFalse( isset( $out['redirect_to'] ) );
 	}
 
+	public function test_nothing_leaks(): void {
+		$out = $this->convert( [ [ 'id' => 1, 'type' => 'password', 'label' => 'Password' ], [ 'id' => 2, 'type' => 'text', 'label' => 'Name' ] ], [
+			'notifications' => [ [ 'name' => 'Legal', 'toType' => 'email', 'to' => 'legal@example.com', 'message' => '{all_fields}', 'conditionalLogic' => [ 'rules' => [ [ 'fieldId' => 2 ] ] ] ] ],
+		] );
+		$this->assertSame( [ 'f_2' ], array_column( $out['settings']['form_fields'], 'custom_id' ) );
+		$this->assertSame( [ 'save-to-database' ], $out['settings']['submit_actions'] );
+		$this->assertNotContains( 'legal@example.com', wp_json_encode( $out ) );
+		$this->assertSame( 2, count( $out['notes'] ) );
+	}
+
 	public function test_routes_need_rights(): void {
 		foreach ( [ [ 'GET', '/gravity' ], [ 'POST', '/gravity/1/convert' ] ] as $route ) {
 			wp_set_current_user( 0 );

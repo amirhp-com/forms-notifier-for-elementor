@@ -4,7 +4,7 @@ Tags: elementor, forms, telegram, sms, notifications
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ Submissions, files and the message log are stored in your own database and uploa
 
 == Changelog ==
 
+= 1.1.1 =
+* Converting a Gravity form leaves out password fields and emails that had a condition, and says so.
+
 = 1.1.0 =
 * New: convert a form of Gravity Forms into an Elementor form, from the Forms screen.
 * Channel screens show one section at a time.
@@ -176,6 +179,9 @@ Submissions, files and the message log are stored in your own database and uploa
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+The Gravity Forms converter no longer copies password fields and conditional emails.
 
 = 1.1.0 =
 Fixes Kavenegar patterns with names of two words and adds a converter for Gravity Forms.

@@ -8,7 +8,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 if ( ! defined( 'FNFE_VERSION' ) ) {
-	define( 'FNFE_VERSION', '1.1.0' );
+	define( 'FNFE_VERSION', '1.1.1' );
 }
 if ( ! defined( 'FNFE_DIR' ) ) {
 	define( 'FNFE_DIR', plugin_dir_path( __FILE__ ) );

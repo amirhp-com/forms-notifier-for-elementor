@@ -36,7 +36,6 @@ final class GravityConverter {
 		'html'         => 'html',
 		'section'      => 'html',
 		'page'         => 'step',
-		'password'     => 'password',
 		'post_title'   => 'text',
 		'post_excerpt' => 'textarea',
 		'post_content' => 'textarea',
@@ -188,6 +187,11 @@ final class GravityConverter {
 		$label = trim( wp_strip_all_tags( (string) ( $f['label'] ?? '' ) ) );
 		if ( $type === 'captcha' ) {
 			$this->note( $label, __( 'Captcha is not copied. Add the reCAPTCHA field of Elementor if you need it.', 'blackswan-forms-notifier-for-elementor' ) );
+			return [];
+		}
+		if ( $type === 'password' ) {
+			// Gravity Forms does not keep passwords; Elementor would store and email them as text.
+			$this->note( $label, __( 'Password fields are left out: Elementor would store and email the password as plain text.', 'blackswan-forms-notifier-for-elementor' ) );
 			return [];
 		}
 		if ( in_array( (string) ( $f['visibility'] ?? '' ), [ 'administrative' ], true ) ) {
@@ -419,16 +423,18 @@ final class GravityConverter {
 				continue;
 			}
 			$name = trim( wp_strip_all_tags( (string) ( $item['name'] ?? '' ) ) );
+			if ( ! empty( $item['conditionalLogic'] ) ) {
+				// Without its condition the email would reach people who must not get every entry.
+				/* translators: %s: name of a notification */
+				$this->note( '', sprintf( __( 'The email "%s" has a condition, so it is not copied: Elementor would send it every time.', 'blackswan-forms-notifier-for-elementor' ), $name ) );
+				continue;
+			}
 			$type = (string) ( $item['toType'] ?? 'email' );
 			$to   = $type === 'field' ? '[field id="f_' . (int) ( $item['to'] ?? 0 ) . '"]' : $this->merge( (string) ( $item['to'] ?? '' ), $title );
 			if ( ! in_array( $type, [ 'email', 'field' ], true ) || $to === '' || ! $slots ) {
 				/* translators: %s: name of a notification */
 				$this->note( '', sprintf( __( 'The email "%s" is not copied.', 'blackswan-forms-notifier-for-elementor' ), $name ) );
 				continue;
-			}
-			if ( ! empty( $item['conditionalLogic'] ) ) {
-				/* translators: %s: name of a notification */
-				$this->note( '', sprintf( __( 'The email "%s" had a condition and is now sent every time.', 'blackswan-forms-notifier-for-elementor' ), $name ) );
 			}
 			$slot                                     = array_shift( $slots );
 			$settings['submit_actions'][]             = $slot === '' ? 'email' : 'email2';
