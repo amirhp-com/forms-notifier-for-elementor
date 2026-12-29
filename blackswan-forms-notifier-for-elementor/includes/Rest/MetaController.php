@@ -14,6 +14,7 @@ use AmirhpCom\FormsNotifier\Core\Registry;
 use AmirhpCom\FormsNotifier\Core\Schema;
 use AmirhpCom\FormsNotifier\Core\Settings;
 use AmirhpCom\FormsNotifier\Core\Urls;
+use AmirhpCom\FormsNotifier\Elementor\GravityConverter;
 use AmirhpCom\FormsNotifier\Phone\DialCodes;
 use AmirhpCom\FormsNotifier\Phone\Phone;
 
@@ -173,6 +174,7 @@ final class MetaController extends Controller {
 			'sources'  => $sources,
 			'features' => [
 				'elementor_pro'     => defined( 'ELEMENTOR_PRO_VERSION' ),
+				'gravity_forms'     => GravityConverter::is_available() && Capabilities::can( Capabilities::MANAGE ),
 				'atomic_forms'      => $atomic ? $atomic->is_available() : false,
 				'action_scheduler'  => function_exists( 'as_schedule_recurring_action' ),
 				'pretty_permalinks' => (bool) get_option( 'permalink_structure' ),

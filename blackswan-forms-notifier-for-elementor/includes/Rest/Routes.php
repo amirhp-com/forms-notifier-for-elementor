@@ -18,6 +18,7 @@ final class Routes {
 		ChannelsController::class,
 		ToolsController::class,
 		FormsController::class,
+		GravityController::class,
 		SubmissionsController::class,
 		FilesController::class,
 		TemplateController::class,

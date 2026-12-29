@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BlackSwan Forms Notifier for Elementor 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blackswan-forms-notifier-for-elementor\n"
-"POT-Creation-Date: 2026-12-29T09:04:22+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:09:37+00:00\n"
 "PO-Revision-Date: 2026-11-26T07:10:52+00:00\n"
 "Last-Translator: Amirhossein Hosseinpour\n"
 "Language-Team: Persian\n"
@@ -61,7 +61,7 @@ msgid "This screen needs JavaScript."
 msgstr "این صفحه بدون جاوااسکریپت کار نمی‌کند."
 
 #: includes/Admin/Admin.php:114 includes/Admin/Admin.php:153
-#: includes/Rest/MetaController.php:212 assets/js/admin/screens/channel.js:19
+#: includes/Rest/MetaController.php:214 assets/js/admin/screens/channel.js:19
 #: assets/js/admin/screens/settings.js:17
 #: assets/js/admin/screens/settings.js:24
 #: assets/js/admin/screens/settings.js:30
@@ -74,7 +74,7 @@ msgstr "تنظیمات"
 msgid "Docs"
 msgstr "مستندات"
 
-#: includes/Admin/Admin.php:128 includes/Rest/MetaController.php:207
+#: includes/Admin/Admin.php:128 includes/Rest/MetaController.php:209
 #: assets/js/admin/app.js:308 assets/js/admin/screens/dashboard.js:154
 #: assets/js/admin/screens/dashboard.js:280
 msgid "Dashboard"
@@ -83,30 +83,31 @@ msgstr "پیشخوان"
 #: includes/Admin/Admin.php:133 includes/Admin/HelpContent.php:118
 #: includes/Channels/Bot/ChatDiscovery.php:439 includes/Core/Schema.php:595
 #: includes/Elementor/FormAction.php:133 includes/Health/SiteHealth.php:227
-#: includes/Rest/MetaController.php:208 assets/js/admin/screens/alerts.js:47
+#: includes/Rest/MetaController.php:210 assets/js/admin/screens/alerts.js:47
 #: assets/js/admin/screens/bots.js:37 assets/js/admin/screens/channel.js:50
 #: assets/js/admin/screens/channel.js:211
 #: assets/js/admin/screens/channels.js:64
 #: assets/js/admin/screens/channels.js:86 assets/js/admin/screens/digest.js:17
 #: assets/js/admin/screens/form.js:12 assets/js/admin/screens/form.js:128
-#: assets/js/admin/screens/forms.js:75 assets/js/admin/widgets/rules.js:152
+#: assets/js/admin/screens/forms.js:114 assets/js/admin/widgets/rules.js:152
 msgid "Channels"
 msgstr "کانال‌های ارسال"
 
 #: includes/Admin/Admin.php:138 includes/Channels/Bot/Commands.php:316
-#: includes/Core/Schema.php:437 includes/Rest/MetaController.php:209
+#: includes/Core/Schema.php:437 includes/Rest/MetaController.php:211
 #: includes/Template/DefaultTemplates.php:95
 #: assets/js/admin/screens/dashboard.js:102 assets/js/admin/screens/form.js:55
-#: assets/js/admin/screens/form.js:112 assets/js/admin/screens/forms.js:27
-#: assets/js/admin/screens/forms.js:39 assets/js/admin/screens/forms.js:93
+#: assets/js/admin/screens/form.js:112 assets/js/admin/screens/forms.js:63
+#: assets/js/admin/screens/forms.js:75 assets/js/admin/screens/forms.js:132
 #: assets/js/miniapp/app.js:761 assets/js/miniapp/app.js:818
 #: assets/js/miniapp/app.js:874 assets/js/miniapp/app.js:1467
 msgid "Forms"
 msgstr "فرم‌ها"
 
 #: includes/Admin/Admin.php:143 includes/Core/Schema.php:835
-#: includes/Rest/MetaController.php:210
-#: assets/js/admin/screens/dashboard.js:170 assets/js/admin/screens/forms.js:76
+#: includes/Rest/MetaController.php:212
+#: assets/js/admin/screens/dashboard.js:170
+#: assets/js/admin/screens/forms.js:115
 #: assets/js/admin/screens/submission.js:44
 #: assets/js/admin/screens/submission.js:90
 #: assets/js/admin/screens/submissions.js:107
@@ -116,13 +117,13 @@ msgstr "فرم‌ها"
 msgid "Submissions"
 msgstr "ارسالی‌ها"
 
-#: includes/Admin/Admin.php:148 includes/Rest/MetaController.php:211
+#: includes/Admin/Admin.php:148 includes/Rest/MetaController.php:213
 #: assets/js/admin/screens/dashboard.js:237 assets/js/admin/screens/log.js:136
 #: assets/js/admin/screens/log.js:273
 msgid "Log"
 msgstr "گزارش ارسال"
 
-#: includes/Admin/Admin.php:158 includes/Rest/MetaController.php:213
+#: includes/Admin/Admin.php:158 includes/Rest/MetaController.php:215
 #: assets/js/admin/app.js:224 assets/js/admin/screens/help.js:15
 #: assets/js/admin/screens/help.js:46 assets/js/admin/screens/help.js:54
 msgid "Help"
@@ -569,7 +570,7 @@ msgid "Dismiss"
 msgstr "بستن"
 
 #: includes/Admin/Notices.php:56 includes/Rest/Controller.php:67
-#: includes/Rest/FormsController.php:260
+#: includes/Rest/FormsController.php:260 includes/Rest/GravityController.php:65
 #: includes/Rest/SubmissionsController.php:251
 #: includes/Rest/TemplateController.php:132
 msgid "You do not have access to this."
@@ -1908,7 +1909,7 @@ msgid "In Teams open the menu of the channel, choose Workflows and the template 
 msgstr "در Teams منوی کانال را باز کنید، Workflows را انتخاب کنید و قالبی را بردارید که با دریافت درخواست وب‌هوک در کانال پست می‌گذارد. اجرای آن را برای همه مجاز کنید و نشانی را کپی کنید. نشانی‌های قدیمی connector (webhook.office.com) دیگر کار نمی‌کنند."
 
 #: includes/Channels/Email/EmailChannel.php:39
-#: includes/Rest/MetaController.php:233 includes/Template/Engine.php:171
+#: includes/Rest/MetaController.php:235 includes/Template/Engine.php:171
 #: assets/js/admin/screens/form.js:22 assets/js/admin/screens/form.js:365
 msgid "Email"
 msgstr "ایمیل"
@@ -2627,7 +2628,7 @@ msgstr "کد پترن همان شناسه متن (bodyId) است. متغیرها
 
 #: includes/Channels/Sms/Providers/Iran/MeliPayamak.php:57
 #: includes/Channels/Sms/Providers/Iran/SmsIr.php:58
-#: includes/Channels/Sms/SmsChannel.php:31 includes/Rest/MetaController.php:232
+#: includes/Channels/Sms/SmsChannel.php:31 includes/Rest/MetaController.php:234
 msgid "SMS"
 msgstr "پیامک"
 
@@ -3615,7 +3616,7 @@ msgid "Which forms notify"
 msgstr "کدام فرم‌ها اعلان بفرستند"
 
 #: includes/Core/Schema.php:441 assets/js/admin/screens/form.js:413
-#: assets/js/admin/screens/forms.js:130 assets/js/admin/screens/log.js:149
+#: assets/js/admin/screens/forms.js:169 assets/js/admin/screens/log.js:149
 #: assets/js/admin/screens/submissions.js:113 assets/js/miniapp/app.js:760
 msgid "All forms"
 msgstr "همه فرم‌ها"
@@ -4265,6 +4266,75 @@ msgstr "ارسال پیوند"
 msgid "Send the files and links"
 msgstr "ارسال فایل‌ها و پیوندها"
 
+#: includes/Elementor/GravityConverter.php:89
+#: includes/Rest/AppController.php:253
+msgid "This form does not exist any more."
+msgstr "این فرم دیگر وجود ندارد."
+
+#: includes/Elementor/GravityConverter.php:93
+msgid "This form has no field that Elementor knows."
+msgstr "این فرم هیچ فیلدی ندارد که المنتور بشناسد."
+
+#: includes/Elementor/GravityConverter.php:134
+msgid "Elementor did not save the template."
+msgstr "المنتور قالب را ذخیره نکرد."
+
+#: includes/Elementor/GravityConverter.php:190
+msgid "Captcha is not copied. Add the reCAPTCHA field of Elementor if you need it."
+msgstr "کپچا منتقل نمی‌شود. اگر لازم است، فیلد reCAPTCHA المنتور را اضافه کنید."
+
+#: includes/Elementor/GravityConverter.php:194
+msgid "Visitors never saw this field, so it is left out."
+msgstr "بازدیدکننده‌ها این فیلد را نمی‌دیدند، پس کنار گذاشته شد."
+
+#: includes/Elementor/GravityConverter.php:198
+msgid "Elementor has no conditional logic: this field is always shown."
+msgstr "المنتور منطق شرطی ندارد: این فیلد همیشه نمایش داده می‌شود."
+
+#. translators: %s: field type of Gravity Forms
+#: includes/Elementor/GravityConverter.php:205
+#, php-format
+msgid "Elementor has no field like \"%s\", so it is left out."
+msgstr "المنتور فیلدی مانند «%s» ندارد، پس کنار گذاشته شد."
+
+#: includes/Elementor/GravityConverter.php:218
+msgid "Elementor fields have no help text. Add it to the label or the placeholder."
+msgstr "فیلدهای المنتور متن راهنما ندارند. آن را در برچسب یا متن جایگزین فیلد بنویسید."
+
+#: includes/Elementor/GravityConverter.php:339
+msgid "The choice \"Other\" with its own text is not copied."
+msgstr "گزینه‌ی «سایر» با متن دلخواه منتقل نمی‌شود."
+
+#: includes/Elementor/GravityConverter.php:343
+msgid "Elementor cannot make checkboxes required."
+msgstr "المنتور نمی‌تواند چک‌باکس‌ها را الزامی کند."
+
+#. translators: %s: default value with a merge tag of Gravity Forms
+#: includes/Elementor/GravityConverter.php:367
+#, php-format
+msgid "The default value %s has no counterpart. Choose a dynamic tag in Elementor."
+msgstr "مقدار پیش‌فرض %s معادلی ندارد. در المنتور یک برچسب پویا انتخاب کنید."
+
+#: includes/Elementor/GravityConverter.php:390
+msgid "Only the default confirmation is copied."
+msgstr "فقط تأییدیه‌ی پیش‌فرض منتقل می‌شود."
+
+#. translators: %s: name of a notification
+#: includes/Elementor/GravityConverter.php:426
+#, php-format
+msgid "The email \"%s\" is not copied."
+msgstr "ایمیل «%s» منتقل نشد."
+
+#. translators: %s: name of a notification
+#: includes/Elementor/GravityConverter.php:431
+#, php-format
+msgid "The email \"%s\" had a condition and is now sent every time."
+msgstr "ایمیل «%s» شرط داشت و حالا هر بار فرستاده می‌شود."
+
+#: includes/Elementor/GravityConverter.php:469
+msgid "Send"
+msgstr "ارسال"
+
 #: includes/Elementor/HelloPlusFormSource.php:32
 msgid "Hello Plus"
 msgstr "Hello Plus"
@@ -4773,9 +4843,10 @@ msgstr "متن زیر مطابق تنظیمات فعلی افزونه است. س
 
 #: includes/Privacy/Privacy.php:304 includes/Rest/SubmissionsController.php:375
 #: assets/js/admin/screens/dashboard.js:89 assets/js/admin/screens/form.js:55
-#: assets/js/admin/screens/form.js:424 assets/js/admin/screens/forms.js:72
-#: assets/js/admin/screens/forms.js:126 assets/js/admin/screens/log.js:73
-#: assets/js/admin/screens/log.js:214 assets/js/admin/screens/submission.js:103
+#: assets/js/admin/screens/form.js:424 assets/js/admin/screens/forms.js:56
+#: assets/js/admin/screens/forms.js:111 assets/js/admin/screens/forms.js:165
+#: assets/js/admin/screens/log.js:73 assets/js/admin/screens/log.js:214
+#: assets/js/admin/screens/submission.js:103
 #: assets/js/admin/screens/submissions.js:163
 #: assets/js/admin/widgets/template.js:27
 msgid "Form"
@@ -4788,7 +4859,7 @@ msgid "Date"
 msgstr "تاریخ"
 
 #: includes/Privacy/Privacy.php:321 includes/Rest/SubmissionsController.php:378
-#: includes/Template/HelpTopics.php:47 assets/js/admin/screens/forms.js:73
+#: includes/Template/HelpTopics.php:47 assets/js/admin/screens/forms.js:112
 #: assets/js/admin/screens/submission.js:104
 #: assets/js/admin/widgets/template.js:31 assets/js/miniapp/app.js:1095
 msgid "Page"
@@ -4845,10 +4916,6 @@ msgstr "پیام‌رسان تأیید نشد. مینی‌اپ را از داخ�
 #, php-format
 msgid "You do not have access to this app. Ask the site owner to add your id: %s"
 msgstr "به این مینی‌اپ دسترسی ندارید. از مدیر سایت بخواهید شناسه شما را اضافه کند: %s"
-
-#: includes/Rest/AppController.php:253
-msgid "This form does not exist any more."
-msgstr "این فرم دیگر وجود ندارد."
 
 #: includes/Rest/AppController.php:308
 msgid "The status could not be changed."
@@ -4971,24 +5038,24 @@ msgstr "محتوای این پیام ذخیره نشده است و نمی‌تو
 msgid "This message does not exist."
 msgstr "این پیام وجود ندارد."
 
-#: includes/Rest/MetaController.php:231
+#: includes/Rest/MetaController.php:233
 msgid "Messengers"
 msgstr "پیام‌رسان‌ها"
 
-#: includes/Rest/MetaController.php:234
+#: includes/Rest/MetaController.php:236
 msgid "Automation"
 msgstr "خودکارسازی"
 
-#: includes/Rest/MetaController.php:235
+#: includes/Rest/MetaController.php:237
 msgid "Team chat"
 msgstr "گفت‌وگوی تیمی"
 
-#: includes/Rest/MetaController.php:236
+#: includes/Rest/MetaController.php:238
 msgid "Push notifications"
 msgstr "اعلان‌های Push"
 
 #. translators: %1$s: country name, %2$s: international dialing code
-#: includes/Rest/MetaController.php:262
+#: includes/Rest/MetaController.php:264
 #, php-format
 msgid "%1$s (+%2$s)"
 msgstr "%1$s (‎+%2$s)"
@@ -5992,8 +6059,8 @@ msgstr "دوباره امتحان کنید"
 
 #: assets/js/admin/components.js:574 assets/js/admin/screens/alerts.js:37
 #: assets/js/admin/screens/bots.js:151 assets/js/admin/screens/channel.js:95
-#: assets/js/admin/screens/form.js:131 assets/js/core/fnfe.js:517
-#: assets/js/miniapp/app.js:1424
+#: assets/js/admin/screens/form.js:131 assets/js/admin/screens/forms.js:33
+#: assets/js/core/fnfe.js:517 assets/js/miniapp/app.js:1424
 msgid "Close"
 msgstr "بستن"
 
@@ -6129,7 +6196,7 @@ msgstr "مقدار"
 #: assets/js/admin/fields.js:332 assets/js/admin/fields.js:366
 #: assets/js/admin/fields.js:370 assets/js/admin/fields.js:471
 #: assets/js/admin/fields.js:475 assets/js/admin/screens/bots.js:133
-#: assets/js/admin/screens/bots.js:213 assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/bots.js:213 assets/js/admin/screens/forms.js:143
 #: assets/js/admin/widgets/buttons.js:305 assets/js/admin/widgets/rules.js:194
 msgid "Remove"
 msgstr "حذف"
@@ -6180,7 +6247,7 @@ msgstr "تکثیر"
 
 #. translators: %s: name of the item
 #. translators: %s: form name
-#: assets/js/admin/fields.js:473 assets/js/admin/screens/forms.js:104
+#: assets/js/admin/fields.js:473 assets/js/admin/screens/forms.js:143
 msgid "Remove \"%s\"?"
 msgstr "«%s» حذف شود؟"
 
@@ -6266,7 +6333,7 @@ msgid "Bale channels must be typed by hand: @username or the numeric id."
 msgstr "کانال‌های بله را باید دستی وارد کرد: ‎@username یا شناسه عددی."
 
 #: assets/js/admin/screens/bots.js:37 assets/js/admin/screens/dashboard.js:228
-#: assets/js/admin/screens/forms.js:67 assets/js/admin/screens/log.js:144
+#: assets/js/admin/screens/forms.js:106 assets/js/admin/screens/log.js:144
 #: assets/js/admin/screens/tools.js:105
 msgid "All"
 msgstr "همه"
@@ -6311,7 +6378,7 @@ msgstr "فراموش کردن"
 msgid "No chats match these filters"
 msgstr "هیچ گفت‌وگویی با این فیلترها پیدا نشد"
 
-#: assets/js/admin/screens/bots.js:99 assets/js/admin/screens/forms.js:89
+#: assets/js/admin/screens/bots.js:99 assets/js/admin/screens/forms.js:128
 #: assets/js/admin/screens/log.js:151 assets/js/admin/screens/log.js:198
 #: assets/js/admin/screens/submissions.js:148
 msgid "Clear filters"
@@ -6803,7 +6870,8 @@ msgstr "چیزی برای رفع کردن نیست. همه کانال‌های �
 msgid "No Elementor forms found yet."
 msgstr "هنوز هیچ فرم المنتوری پیدا نشده است."
 
-#: assets/js/admin/screens/dashboard.js:256 assets/js/admin/screens/forms.js:90
+#: assets/js/admin/screens/dashboard.js:256
+#: assets/js/admin/screens/forms.js:129
 msgid "Scan for forms"
 msgstr "جست‌وجوی فرم‌ها"
 
@@ -6880,7 +6948,8 @@ msgstr "خاموش"
 msgid "Form settings saved."
 msgstr "تنظیمات فرم ذخیره شد."
 
-#: assets/js/admin/screens/form.js:116 assets/js/admin/screens/forms.js:73
+#: assets/js/admin/screens/form.js:116 assets/js/admin/screens/forms.js:42
+#: assets/js/admin/screens/forms.js:112
 msgid "Edit in Elementor"
 msgstr "ویرایش در المنتور"
 
@@ -7156,85 +7225,129 @@ msgstr "فرم‌های المنتور پرو، فرم‌های اتمی و فر
 msgid "No form builder found"
 msgstr "هیچ فرم‌سازی پیدا نشد"
 
-#: assets/js/admin/screens/forms.js:37 assets/js/miniapp/app.js:879
+#: assets/js/admin/screens/forms.js:30 assets/js/admin/screens/forms.js:75
+msgid "Convert a Gravity form"
+msgstr "تبدیل فرم گرویتی"
+
+#: assets/js/admin/screens/forms.js:31
+msgid "Makes a new template with an Elementor form. The Gravity form, its entries and your pages stay as they are."
+msgstr "یک قالب تازه با فرم المنتور می‌سازد. فرم گرویتی، ورودی‌های آن و برگه‌های شما دست نمی‌خورند."
+
+#. translators: %s: form name
+#: assets/js/admin/screens/forms.js:39
+msgid "Insert the template from the Elementor library into the page that showed the Gravity form."
+msgstr "قالب را از کتابخانه‌ی المنتور در برگه‌ای بگذارید که فرم گرویتی را نشان می‌داد."
+
+#: assets/js/admin/screens/forms.js:39
+msgid "\"%s\" is now an Elementor form"
+msgstr "«%s» حالا یک فرم المنتور است"
+
+#: assets/js/admin/screens/forms.js:40
+msgid "Check these points"
+msgstr "این موارد را بررسی کنید"
+
+#: assets/js/admin/screens/forms.js:43
+msgid "Notification settings"
+msgstr "تنظیمات اعلان"
+
+#: assets/js/admin/screens/forms.js:53
+msgid "Gravity forms"
+msgstr "فرم‌های گرویتی"
+
+#. translators: %s: number of fields
+#: assets/js/admin/screens/forms.js:56
+msgid "%s field"
+msgid_plural "%s fields"
+msgstr[0] "%s فیلد"
+msgstr[1] "%s فیلد"
+
+#: assets/js/admin/screens/forms.js:58
+msgid "Convert"
+msgstr "تبدیل"
+
+#: assets/js/admin/screens/forms.js:59
+msgid "There is no form in Gravity Forms."
+msgstr "در گرویتی فرمز هیچ فرمی نیست."
+
+#: assets/js/admin/screens/forms.js:73 assets/js/miniapp/app.js:879
 msgid "Search forms"
 msgstr "جست‌وجوی فرم‌ها"
 
-#: assets/js/admin/screens/forms.js:38
+#: assets/js/admin/screens/forms.js:74
 msgid "Scan now"
 msgstr "جست‌وجوی فرم‌ها"
 
-#: assets/js/admin/screens/forms.js:39
+#: assets/js/admin/screens/forms.js:75
 msgid "Every Elementor form of this site. Open one to give it its own receivers, texts and rules."
 msgstr "همه فرم‌های المنتور این سایت. هر کدام را باز کنید تا گیرنده‌ها، متن‌ها و قاعده‌های خودش را داشته باشد."
 
-#: assets/js/admin/screens/forms.js:43
+#: assets/js/admin/screens/forms.js:82
 msgid "Scanning…"
 msgstr "در حال جست‌وجو…"
 
 #. translators: %s: number of documents
-#: assets/js/admin/screens/forms.js:49
+#: assets/js/admin/screens/forms.js:88
 msgid "Scanning… %s documents"
 msgstr "در حال جست‌وجو… %s سند"
 
-#: assets/js/admin/screens/forms.js:55
+#: assets/js/admin/screens/forms.js:94
 msgid "Scanned just now"
 msgstr "همین حالا جست‌وجو شد"
 
 #. translators: %1$s: forms found, %2$s: new forms
-#: assets/js/admin/screens/forms.js:57
+#: assets/js/admin/screens/forms.js:96
 msgid "Scan finished: %1$s found, %2$s new."
 msgstr "جست‌وجو تمام شد: %1$s فرم پیدا شد، %2$s فرم تازه."
 
-#: assets/js/admin/screens/forms.js:67
+#: assets/js/admin/screens/forms.js:106
 msgid "Kind of form"
 msgstr "نوع فرم"
 
-#: assets/js/admin/screens/forms.js:74
+#: assets/js/admin/screens/forms.js:113
 msgid "Notifies"
 msgstr "اعلان‌رسانی"
 
-#: assets/js/admin/screens/forms.js:77
+#: assets/js/admin/screens/forms.js:116
 msgid "Last one"
 msgstr "آخرین ارسالی"
 
 #. translators: %s: relative time
-#: assets/js/admin/screens/forms.js:84
+#: assets/js/admin/screens/forms.js:123
 msgid "Last scan %s"
 msgstr "آخرین جست‌وجو %s"
 
-#: assets/js/admin/screens/forms.js:89
+#: assets/js/admin/screens/forms.js:128
 msgid "No forms match these filters"
 msgstr "هیچ فرمی با این فیلترها پیدا نشد"
 
-#: assets/js/admin/screens/forms.js:90
+#: assets/js/admin/screens/forms.js:129
 msgid "No Elementor forms found yet"
 msgstr "هنوز هیچ فرم المنتوری پیدا نشده است"
 
-#: assets/js/admin/screens/forms.js:90
+#: assets/js/admin/screens/forms.js:129
 msgid "Forms in pages, popups, templates and global widgets count. Scan the site, or just submit a form once."
 msgstr "فرم‌های داخل برگه‌ها، پاپ‌آپ‌ها، قالب‌ها و ابزارک‌های سراسری حساب می‌شوند. سایت را جست‌وجو کنید یا فقط یک بار فرمی را ارسال کنید."
 
 #. translators: %s: number of forms
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 msgid "%s form no longer exists on the site"
 msgid_plural "%s forms no longer exist on the site"
 msgstr[0] "%s فرم دیگر در سایت وجود ندارد"
 msgstr[1] "%s فرم دیگر در سایت وجود ندارد"
 
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 msgid "Remove from the list"
 msgstr "حذف از فهرست"
 
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 msgid "Its settings are deleted. Saved submissions stay."
 msgstr "تنظیمات آن حذف می‌شود. ارسالی‌های ذخیره‌شده می‌مانند."
 
-#: assets/js/admin/screens/forms.js:130
+#: assets/js/admin/screens/forms.js:169
 msgid "This form is not known yet"
 msgstr "این فرم هنوز شناخته نشده است"
 
-#: assets/js/admin/screens/forms.js:130
+#: assets/js/admin/screens/forms.js:169
 msgid "Save the page in Elementor, then scan for forms."
 msgstr "برگه را در المنتور ذخیره کنید، سپس فرم‌ها را جست‌وجو کنید."
 

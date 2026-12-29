@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T09:04:22+00:00\n"
+"POT-Creation-Date: 2026-12-29T09:09:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: blackswan-forms-notifier-for-elementor\n"
 
@@ -65,7 +65,7 @@ msgstr ""
 
 #: includes/Admin/Admin.php:114
 #: includes/Admin/Admin.php:153
-#: includes/Rest/MetaController.php:212
+#: includes/Rest/MetaController.php:214
 #: assets/js/admin/screens/channel.js:19
 #: assets/js/admin/screens/settings.js:17
 #: assets/js/admin/screens/settings.js:24
@@ -81,7 +81,7 @@ msgid "Docs"
 msgstr ""
 
 #: includes/Admin/Admin.php:128
-#: includes/Rest/MetaController.php:207
+#: includes/Rest/MetaController.php:209
 #: assets/js/admin/app.js:308
 #: assets/js/admin/screens/dashboard.js:154
 #: assets/js/admin/screens/dashboard.js:280
@@ -94,7 +94,7 @@ msgstr ""
 #: includes/Core/Schema.php:595
 #: includes/Elementor/FormAction.php:133
 #: includes/Health/SiteHealth.php:227
-#: includes/Rest/MetaController.php:208
+#: includes/Rest/MetaController.php:210
 #: assets/js/admin/screens/alerts.js:47
 #: assets/js/admin/screens/bots.js:37
 #: assets/js/admin/screens/channel.js:50
@@ -104,7 +104,7 @@ msgstr ""
 #: assets/js/admin/screens/digest.js:17
 #: assets/js/admin/screens/form.js:12
 #: assets/js/admin/screens/form.js:128
-#: assets/js/admin/screens/forms.js:75
+#: assets/js/admin/screens/forms.js:114
 #: assets/js/admin/widgets/rules.js:152
 msgid "Channels"
 msgstr ""
@@ -112,14 +112,14 @@ msgstr ""
 #: includes/Admin/Admin.php:138
 #: includes/Channels/Bot/Commands.php:316
 #: includes/Core/Schema.php:437
-#: includes/Rest/MetaController.php:209
+#: includes/Rest/MetaController.php:211
 #: includes/Template/DefaultTemplates.php:95
 #: assets/js/admin/screens/dashboard.js:102
 #: assets/js/admin/screens/form.js:55
 #: assets/js/admin/screens/form.js:112
-#: assets/js/admin/screens/forms.js:27
-#: assets/js/admin/screens/forms.js:39
-#: assets/js/admin/screens/forms.js:93
+#: assets/js/admin/screens/forms.js:63
+#: assets/js/admin/screens/forms.js:75
+#: assets/js/admin/screens/forms.js:132
 #: assets/js/miniapp/app.js:761
 #: assets/js/miniapp/app.js:818
 #: assets/js/miniapp/app.js:874
@@ -129,9 +129,9 @@ msgstr ""
 
 #: includes/Admin/Admin.php:143
 #: includes/Core/Schema.php:835
-#: includes/Rest/MetaController.php:210
+#: includes/Rest/MetaController.php:212
 #: assets/js/admin/screens/dashboard.js:170
-#: assets/js/admin/screens/forms.js:76
+#: assets/js/admin/screens/forms.js:115
 #: assets/js/admin/screens/submission.js:44
 #: assets/js/admin/screens/submission.js:90
 #: assets/js/admin/screens/submissions.js:107
@@ -144,7 +144,7 @@ msgid "Submissions"
 msgstr ""
 
 #: includes/Admin/Admin.php:148
-#: includes/Rest/MetaController.php:211
+#: includes/Rest/MetaController.php:213
 #: assets/js/admin/screens/dashboard.js:237
 #: assets/js/admin/screens/log.js:136
 #: assets/js/admin/screens/log.js:273
@@ -152,7 +152,7 @@ msgid "Log"
 msgstr ""
 
 #: includes/Admin/Admin.php:158
-#: includes/Rest/MetaController.php:213
+#: includes/Rest/MetaController.php:215
 #: assets/js/admin/app.js:224
 #: assets/js/admin/screens/help.js:15
 #: assets/js/admin/screens/help.js:46
@@ -618,6 +618,7 @@ msgstr ""
 #: includes/Admin/Notices.php:56
 #: includes/Rest/Controller.php:67
 #: includes/Rest/FormsController.php:260
+#: includes/Rest/GravityController.php:65
 #: includes/Rest/SubmissionsController.php:251
 #: includes/Rest/TemplateController.php:132
 msgid "You do not have access to this."
@@ -1982,7 +1983,7 @@ msgid "In Teams open the menu of the channel, choose Workflows and the template 
 msgstr ""
 
 #: includes/Channels/Email/EmailChannel.php:39
-#: includes/Rest/MetaController.php:233
+#: includes/Rest/MetaController.php:235
 #: includes/Template/Engine.php:171
 #: assets/js/admin/screens/form.js:22
 #: assets/js/admin/screens/form.js:365
@@ -2709,7 +2710,7 @@ msgstr ""
 #: includes/Channels/Sms/Providers/Iran/MeliPayamak.php:57
 #: includes/Channels/Sms/Providers/Iran/SmsIr.php:58
 #: includes/Channels/Sms/SmsChannel.php:31
-#: includes/Rest/MetaController.php:232
+#: includes/Rest/MetaController.php:234
 msgid "SMS"
 msgstr ""
 
@@ -3713,7 +3714,7 @@ msgstr ""
 
 #: includes/Core/Schema.php:441
 #: assets/js/admin/screens/form.js:413
-#: assets/js/admin/screens/forms.js:130
+#: assets/js/admin/screens/forms.js:169
 #: assets/js/admin/screens/log.js:149
 #: assets/js/admin/screens/submissions.js:113
 #: assets/js/miniapp/app.js:760
@@ -4391,6 +4392,75 @@ msgstr ""
 msgid "Send the files and links"
 msgstr ""
 
+#: includes/Elementor/GravityConverter.php:89
+#: includes/Rest/AppController.php:253
+msgid "This form does not exist any more."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:93
+msgid "This form has no field that Elementor knows."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:134
+msgid "Elementor did not save the template."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:190
+msgid "Captcha is not copied. Add the reCAPTCHA field of Elementor if you need it."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:194
+msgid "Visitors never saw this field, so it is left out."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:198
+msgid "Elementor has no conditional logic: this field is always shown."
+msgstr ""
+
+#. translators: %s: field type of Gravity Forms
+#: includes/Elementor/GravityConverter.php:205
+#, php-format
+msgid "Elementor has no field like \"%s\", so it is left out."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:218
+msgid "Elementor fields have no help text. Add it to the label or the placeholder."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:339
+msgid "The choice \"Other\" with its own text is not copied."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:343
+msgid "Elementor cannot make checkboxes required."
+msgstr ""
+
+#. translators: %s: default value with a merge tag of Gravity Forms
+#: includes/Elementor/GravityConverter.php:367
+#, php-format
+msgid "The default value %s has no counterpart. Choose a dynamic tag in Elementor."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:390
+msgid "Only the default confirmation is copied."
+msgstr ""
+
+#. translators: %s: name of a notification
+#: includes/Elementor/GravityConverter.php:426
+#, php-format
+msgid "The email \"%s\" is not copied."
+msgstr ""
+
+#. translators: %s: name of a notification
+#: includes/Elementor/GravityConverter.php:431
+#, php-format
+msgid "The email \"%s\" had a condition and is now sent every time."
+msgstr ""
+
+#: includes/Elementor/GravityConverter.php:469
+msgid "Send"
+msgstr ""
+
 #: includes/Elementor/HelloPlusFormSource.php:32
 msgid "Hello Plus"
 msgstr ""
@@ -4905,8 +4975,9 @@ msgstr ""
 #: assets/js/admin/screens/dashboard.js:89
 #: assets/js/admin/screens/form.js:55
 #: assets/js/admin/screens/form.js:424
-#: assets/js/admin/screens/forms.js:72
-#: assets/js/admin/screens/forms.js:126
+#: assets/js/admin/screens/forms.js:56
+#: assets/js/admin/screens/forms.js:111
+#: assets/js/admin/screens/forms.js:165
 #: assets/js/admin/screens/log.js:73
 #: assets/js/admin/screens/log.js:214
 #: assets/js/admin/screens/submission.js:103
@@ -4926,7 +4997,7 @@ msgstr ""
 #: includes/Privacy/Privacy.php:321
 #: includes/Rest/SubmissionsController.php:378
 #: includes/Template/HelpTopics.php:47
-#: assets/js/admin/screens/forms.js:73
+#: assets/js/admin/screens/forms.js:112
 #: assets/js/admin/screens/submission.js:104
 #: assets/js/admin/widgets/template.js:31
 #: assets/js/miniapp/app.js:1095
@@ -4990,10 +5061,6 @@ msgstr ""
 #: includes/Rest/AppController.php:172
 #, php-format
 msgid "You do not have access to this app. Ask the site owner to add your id: %s"
-msgstr ""
-
-#: includes/Rest/AppController.php:253
-msgid "This form does not exist any more."
 msgstr ""
 
 #: includes/Rest/AppController.php:308
@@ -5121,24 +5188,24 @@ msgstr ""
 msgid "This message does not exist."
 msgstr ""
 
-#: includes/Rest/MetaController.php:231
+#: includes/Rest/MetaController.php:233
 msgid "Messengers"
 msgstr ""
 
-#: includes/Rest/MetaController.php:234
+#: includes/Rest/MetaController.php:236
 msgid "Automation"
 msgstr ""
 
-#: includes/Rest/MetaController.php:235
+#: includes/Rest/MetaController.php:237
 msgid "Team chat"
 msgstr ""
 
-#: includes/Rest/MetaController.php:236
+#: includes/Rest/MetaController.php:238
 msgid "Push notifications"
 msgstr ""
 
 #. translators: %1$s: country name, %2$s: international dialing code
-#: includes/Rest/MetaController.php:262
+#: includes/Rest/MetaController.php:264
 #, php-format
 msgid "%1$s (+%2$s)"
 msgstr ""
@@ -6190,6 +6257,7 @@ msgstr ""
 #: assets/js/admin/screens/bots.js:151
 #: assets/js/admin/screens/channel.js:95
 #: assets/js/admin/screens/form.js:131
+#: assets/js/admin/screens/forms.js:33
 #: assets/js/core/fnfe.js:517
 #: assets/js/miniapp/app.js:1424
 msgid "Close"
@@ -6344,7 +6412,7 @@ msgstr ""
 #: assets/js/admin/fields.js:475
 #: assets/js/admin/screens/bots.js:133
 #: assets/js/admin/screens/bots.js:213
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 #: assets/js/admin/widgets/buttons.js:305
 #: assets/js/admin/widgets/rules.js:194
 msgid "Remove"
@@ -6403,7 +6471,7 @@ msgstr ""
 #. translators: %s: name of the item
 #. translators: %s: form name
 #: assets/js/admin/fields.js:473
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 #, js-format
 msgid "Remove \"%s\"?"
 msgstr ""
@@ -6495,7 +6563,7 @@ msgstr ""
 
 #: assets/js/admin/screens/bots.js:37
 #: assets/js/admin/screens/dashboard.js:228
-#: assets/js/admin/screens/forms.js:67
+#: assets/js/admin/screens/forms.js:106
 #: assets/js/admin/screens/log.js:144
 #: assets/js/admin/screens/tools.js:105
 msgid "All"
@@ -6548,7 +6616,7 @@ msgid "No chats match these filters"
 msgstr ""
 
 #: assets/js/admin/screens/bots.js:99
-#: assets/js/admin/screens/forms.js:89
+#: assets/js/admin/screens/forms.js:128
 #: assets/js/admin/screens/log.js:151
 #: assets/js/admin/screens/log.js:198
 #: assets/js/admin/screens/submissions.js:148
@@ -7071,7 +7139,7 @@ msgid "No Elementor forms found yet."
 msgstr ""
 
 #: assets/js/admin/screens/dashboard.js:256
-#: assets/js/admin/screens/forms.js:90
+#: assets/js/admin/screens/forms.js:129
 msgid "Scan for forms"
 msgstr ""
 
@@ -7154,7 +7222,8 @@ msgid "Form settings saved."
 msgstr ""
 
 #: assets/js/admin/screens/form.js:116
-#: assets/js/admin/screens/forms.js:73
+#: assets/js/admin/screens/forms.js:42
+#: assets/js/admin/screens/forms.js:112
 msgid "Edit in Elementor"
 msgstr ""
 
@@ -7439,90 +7508,137 @@ msgstr ""
 msgid "No form builder found"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:37
+#: assets/js/admin/screens/forms.js:30
+#: assets/js/admin/screens/forms.js:75
+msgid "Convert a Gravity form"
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:31
+msgid "Makes a new template with an Elementor form. The Gravity form, its entries and your pages stay as they are."
+msgstr ""
+
+#. translators: %s: form name
+#: assets/js/admin/screens/forms.js:39
+msgid "Insert the template from the Elementor library into the page that showed the Gravity form."
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:39
+#, js-format
+msgid "\"%s\" is now an Elementor form"
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:40
+msgid "Check these points"
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:43
+msgid "Notification settings"
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:53
+msgid "Gravity forms"
+msgstr ""
+
+#. translators: %s: number of fields
+#: assets/js/admin/screens/forms.js:56
+#, js-format
+msgid "%s field"
+msgid_plural "%s fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin/screens/forms.js:58
+msgid "Convert"
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:59
+msgid "There is no form in Gravity Forms."
+msgstr ""
+
+#: assets/js/admin/screens/forms.js:73
 #: assets/js/miniapp/app.js:879
 msgid "Search forms"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:38
+#: assets/js/admin/screens/forms.js:74
 msgid "Scan now"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:39
+#: assets/js/admin/screens/forms.js:75
 msgid "Every Elementor form of this site. Open one to give it its own receivers, texts and rules."
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:43
+#: assets/js/admin/screens/forms.js:82
 msgid "Scanning…"
 msgstr ""
 
 #. translators: %s: number of documents
-#: assets/js/admin/screens/forms.js:49
+#: assets/js/admin/screens/forms.js:88
 #, js-format
 msgid "Scanning… %s documents"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:55
+#: assets/js/admin/screens/forms.js:94
 msgid "Scanned just now"
 msgstr ""
 
 #. translators: %1$s: forms found, %2$s: new forms
-#: assets/js/admin/screens/forms.js:57
+#: assets/js/admin/screens/forms.js:96
 #, js-format
 msgid "Scan finished: %1$s found, %2$s new."
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:67
+#: assets/js/admin/screens/forms.js:106
 msgid "Kind of form"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:74
+#: assets/js/admin/screens/forms.js:113
 msgid "Notifies"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:77
+#: assets/js/admin/screens/forms.js:116
 msgid "Last one"
 msgstr ""
 
 #. translators: %s: relative time
-#: assets/js/admin/screens/forms.js:84
+#: assets/js/admin/screens/forms.js:123
 #, js-format
 msgid "Last scan %s"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:89
+#: assets/js/admin/screens/forms.js:128
 msgid "No forms match these filters"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:90
+#: assets/js/admin/screens/forms.js:129
 msgid "No Elementor forms found yet"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:90
+#: assets/js/admin/screens/forms.js:129
 msgid "Forms in pages, popups, templates and global widgets count. Scan the site, or just submit a form once."
 msgstr ""
 
 #. translators: %s: number of forms
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 #, js-format
 msgid "%s form no longer exists on the site"
 msgid_plural "%s forms no longer exist on the site"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 msgid "Remove from the list"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:104
+#: assets/js/admin/screens/forms.js:143
 msgid "Its settings are deleted. Saved submissions stay."
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:130
+#: assets/js/admin/screens/forms.js:169
 msgid "This form is not known yet"
 msgstr ""
 
-#: assets/js/admin/screens/forms.js:130
+#: assets/js/admin/screens/forms.js:169
 msgid "Save the page in Elementor, then scan for forms."
 msgstr ""
 

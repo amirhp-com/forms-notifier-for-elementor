@@ -73,7 +73,7 @@ final class RestTest extends TestCase {
 		$this->assertKeys( [ 'code', 'name', 'locale', 'rtl', 'default' ], $d['i18n']['languages'][0] );
 		$this->assertKeys( [ 'messenger', 'sms', 'email', 'automation', 'chat', 'push' ], $d['groups'] );
 		$this->assertKeys( [ 'general', 'attachments', 'queue', 'alerts', 'digest', 'miniapp', 'privacy', 'advanced' ], $d['tabs'] );
-		$this->assertKeys( [ 'elementor_pro', 'atomic_forms', 'action_scheduler', 'pretty_permalinks', 'https', 'miniapp' ], $d['features'] );
+		$this->assertKeys( [ 'elementor_pro', 'gravity_forms', 'atomic_forms', 'action_scheduler', 'pretty_permalinks', 'https', 'miniapp' ], $d['features'] );
 		$this->assertKeys( [ 'countries', 'sms_providers', 'whatsapp_providers', 'roles' ], $d['options'] );
 		$this->assertKeys( [ 'value', 'label' ], $d['options']['countries'][0] );
 		$this->assertSame( [ 'dashboard', 'channels', 'forms', 'submissions', 'log', 'settings', 'help' ], array_column( $d['routes'], 'path' ) );

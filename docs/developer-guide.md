@@ -1465,6 +1465,8 @@ Lists answer `{ items, total, page, per_page }` (`per_page` at most 100). Errors
 | `PUT /forms/{id}` | F | `config` | `{ ok, config, errors }` |
 | `DELETE /forms/{id}` | F | `with_submissions` | Only forms that no longer exist |
 | `POST /forms/{id}/test` | F | `channels`, `lang` | Sends a sample submission |
+| `GET /gravity` | M | | Forms of Gravity Forms: `items` with `id`, `title`, `active`, `fields`. Also needs a right to edit Gravity forms |
+| `POST /gravity/{id}/convert` | M | | Saves the form as a new Elementor template: `{ ok, title, form_id, edit_url, notes }`. Also needs `publish_posts` |
 | `GET /submissions` | S | `form_id`, `status`, `search`, `from`, `to`, `order`, `page`, `per_page` | Submissions and `counts` per status. Without a status, spam and trash are left out |
 | `GET /submissions/{id}` | S | | Submission and its messages |
 | `PATCH /submissions/{id}` | E | `status` | `{ ok, submission }` |

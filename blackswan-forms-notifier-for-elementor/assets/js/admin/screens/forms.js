@@ -23,6 +23,42 @@
 		return ids.length ? h( 'span', { class: 'fnfe-tiles' }, ids.slice( 0, 5 ).map( ( id ) => h( 'span', { title: ui.channelLabel( id ) }, ui.Tile( id, 's' ), h( 'span', { class: 'fnfe-sr' }, ui.channelLabel( id ) ) ) ), ids.length > 5 ? h( 'span', { class: 'fnfe-muted' }, '+' + fmt.number( ids.length - 5 ) ) : null ) : h( 'span', { class: 'fnfe-muted' }, '–' );
 	}
 
+	/** Turn a form of Gravity Forms into an Elementor template. done() runs after each one. */
+	function gravityDialog( done ) {
+		const body = h( 'div', null, ui.Skeleton( 'rows', 3 ) );
+		const dialog = ui.Modal( {
+			title: __( 'Convert a Gravity form', 'blackswan-forms-notifier-for-elementor' ),
+			desc: __( 'Makes a new template with an Elementor form. The Gravity form, its entries and your pages stay as they are.', 'blackswan-forms-notifier-for-elementor' ),
+			body: body,
+			footer: [ ui.Button( { label: __( 'Close', 'blackswan-forms-notifier-for-elementor' ), variant: 'ghost', onClick: () => dialog.close() } ) ],
+		} );
+
+		function result( data ) {
+			mount( body, frag(
+				/* translators: %s: form name */
+				ui.Callout( 'success', __( 'Insert the template from the Elementor library into the page that showed the Gravity form.', 'blackswan-forms-notifier-for-elementor' ), { title: sprintf( __( '"%s" is now an Elementor form', 'blackswan-forms-notifier-for-elementor' ), data.title ) } ),
+				data.notes.length ? ui.Callout( 'warning', h( 'ul', { class: 'fnfe-list-plain' }, data.notes.map( ( note ) => h( 'li', null, note.field ? h( 'strong', null, h( 'bdi', null, note.field ), ': ' ) : null, note.text ) ) ), { title: __( 'Check these points', 'blackswan-forms-notifier-for-elementor' ) } ) : null,
+				h( 'div', { class: 'fnfe-inline' },
+					ui.Button( { label: __( 'Edit in Elementor', 'blackswan-forms-notifier-for-elementor' ), icon: 'external', variant: 'primary', href: data.edit_url, target: '_blank' } ),
+					data.form_id ? ui.Button( { label: __( 'Notification settings', 'blackswan-forms-notifier-for-elementor' ), onClick() {
+						dialog.close();
+						router.go( 'forms/' + data.form_id );
+					} } ) : null
+				)
+			) );
+			done();
+		}
+
+		api.get( 'gravity' ).then( ( data ) => mount( body, data.items.length ? ui.Table( {
+			label: __( 'Gravity forms', 'blackswan-forms-notifier-for-elementor' ),
+			rows: data.items,
+			columns: [
+				{ label: __( 'Form', 'blackswan-forms-notifier-for-elementor' ), primary: true, render: ( form ) => h( 'div', { class: 'fnfe-cell2' }, h( 'bdi', null, form.title ), h( 'small', null, /* translators: %s: number of fields */ sprintf( _n( '%s field', '%s fields', form.fields, 'blackswan-forms-notifier-for-elementor' ), fmt.number( form.fields ) ) ) ) },
+			],
+			actions: ( form ) => ui.Button( { label: __( 'Convert', 'blackswan-forms-notifier-for-elementor' ), size: 's', onClick: () => api.post( 'gravity/' + form.id + '/convert' ).then( result, ui.fail ) } ),
+		} ) : ui.Empty( { icon: 'forms', small: true, text: __( 'There is no form in Gravity Forms.', 'blackswan-forms-notifier-for-elementor' ) } ) ), ( error ) => mount( body, ui.ErrorState( error ) ) );
+	}
+
 	window.fnfe.screens.register( 'forms', {
 		title: __( 'Forms', 'blackswan-forms-notifier-for-elementor' ),
 		cap: 'forms',
@@ -36,7 +72,10 @@
 			const filters = h( 'div', null );
 			const search = ui.Search( { value: state.search, placeholder: __( 'Search forms', 'blackswan-forms-notifier-for-elementor' ), onSearch: ( text ) => shell.setQuery( { q: text, page: '' }, true ) } );
 			const scanButton = ui.Button( { label: __( 'Scan now', 'blackswan-forms-notifier-for-elementor' ), icon: 'refresh', variant: 'primary', onClick: scan } );
-			shell.header( { title: __( 'Forms', 'blackswan-forms-notifier-for-elementor' ), sub: __( 'Every Elementor form of this site. Open one to give it its own receivers, texts and rules.', 'blackswan-forms-notifier-for-elementor' ), actions: scanButton } );
+			shell.header( { title: __( 'Forms', 'blackswan-forms-notifier-for-elementor' ), sub: __( 'Every Elementor form of this site. Open one to give it its own receivers, texts and rules.', 'blackswan-forms-notifier-for-elementor' ), actions: [ boot.features && boot.features.gravity_forms ? ui.Button( { label: __( 'Convert a Gravity form', 'blackswan-forms-notifier-for-elementor' ), icon: 'copy', onClick: () => gravityDialog( () => {
+				ui.forget( 'forms' );
+				load();
+			} ) } ) : null, scanButton ] } );
 			mount( container, frag( ui.sourcesMissing(), h( 'div', { class: 'fnfe-toolbar' }, filters, h( 'span', { class: 'fnfe-grow' } ), note, search ), list, lost ) );
 
 			function scan() {

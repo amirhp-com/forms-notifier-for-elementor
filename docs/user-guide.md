@@ -31,6 +31,12 @@ Supported: the Form widget of Elementor Pro, its atomic form (Elementor 4), and 
 
 By default every form notifies (Settings, General, **Forms**: all). Choose **selected** to notify only forms switched on here or with the action in the editor.
 
+### Convert a Gravity form
+
+When Gravity Forms and Elementor Pro are both active, the Forms screen has the button **Convert a Gravity form**. It makes a new template in the Elementor library with the same fields, options, widths, button, confirmation and the first two emails. Insert that template into the page that showed the Gravity form.
+
+The Gravity form, its entries and your pages are not changed, and old entries are not copied. Afterwards the dialog lists what needs a look: Elementor has no conditional logic, no help texts, and no product, list, signature or captcha counterpart.
+
 ## Channels and receivers
 
 The Channels screen groups channels into messengers, SMS, email, automation, chat and push. A green lamp means ready; amber means something is missing and the channel screen says what.
